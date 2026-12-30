@@ -1,29 +1,72 @@
-/* ===== Your content. Edit this file to add videos, questions or sentences. ===== */
+/* ===== Your content. Edit this file to add videos, questions, sentences and game words. ===== */
 
 /* New video: put clip.mp4 in assets/video and poster-clip.webp in assets/img,
    then copy a line below. type is one of: Stories, Podcast, Speaking, Quiz */
 const VIDEOS = [
-  { id: "suitcase", type: "Stories",  title: "The Wrong Suitcase",               time: "1:37", text: "Adam opens his suitcase in London, and it isn’t his. Level A2." },
-  { id: "afraid",   type: "Podcast",  title: "Stop being afraid of mistakes",    time: "1:39", text: "Why mistakes mean you are practising." },
-  { id: "shadow",   type: "Speaking", title: "Shadowing practice",               time: "1:43", text: "Listen, then repeat eight useful sentences." },
-  { id: "offline",  type: "Stories",  title: "One day without the internet",     time: "1:14", text: "A short story with three new words." },
-  { id: "time",     type: "Podcast",  title: "Don’t lose time",                  time: "2:01", text: "Start today, not tomorrow." },
-  { id: "mistake",  type: "Stories",  title: "The Boy Who Said It Wrong",        time: "0:40", text: "Listen and read along with Yassine’s story." },
-  { id: "agree",    type: "Quiz",     title: "“I am agree” or “I agree”?",       time: "0:12", text: "One very common mistake." }
+  { id: "suitcase", type: "Stories",  title: "The Wrong Suitcase",            time: "1:37", text: "Adam opens his suitcase in London, and it isn’t his. Level A2." },
+  { id: "afraid",   type: "Podcast",  title: "Stop being afraid of mistakes", time: "1:39", text: "Why mistakes mean you are practising." },
+  { id: "shadow",   type: "Speaking", title: "Shadowing practice",            time: "1:43", text: "Listen, then repeat eight useful sentences." },
+  { id: "offline",  type: "Stories",  title: "One day without the internet",  time: "1:14", text: "A short story with three new words." },
+  { id: "time",     type: "Podcast",  title: "Don’t lose time",               time: "2:01", text: "Start today, not tomorrow." },
+  { id: "mistake",  type: "Stories",  title: "The Boy Who Said It Wrong",     time: "0:40", text: "Listen and read along with Yassine’s story." },
+  { id: "agree",    type: "Quiz",     title: "“I am agree” or “I agree”?",    time: "0:12", text: "One very common mistake." }
 ];
 
-/* right: 0 means A is correct, 1 means B is correct */
-const QUESTIONS = [
-  { a: "I am agree.", b: "I agree.", right: 1, why: "“Agree” is a verb, so it doesn’t need “am”." },
-  { a: "Yesterday, I went to the market.", b: "Yesterday, I go to the market.", right: 0, why: "Yesterday is in the past: go becomes went." },
-  { a: "She have two brothers.", b: "She has two brothers.", right: 1, why: "With he, she and it, have becomes has." },
-  { a: "I have lived here since 2020.", b: "I live here since 2020.", right: 0, why: "With “since”, use the present perfect: have lived." },
-  { a: "I’m good in English.", b: "I’m good at English.", right: 1, why: "We say good at a subject or a skill." },
-  { a: "There are many people here.", b: "There is many people here.", right: 0, why: "“People” is plural, so we use are." },
-  { a: "He don’t like coffee.", b: "He doesn’t like coffee.", right: 1, why: "With he, she and it, use doesn’t." },
-  { a: "Let me think for a second.", b: "Let me to think for a second.", right: 0, why: "After “let me”, use the verb without to." }
-];
+/* Quizzes. o = the answers, right = the correct one (0 is the first answer), why = the explanation.
+   The name (grammar, yassine, ...) matches data-quiz="..." in the pages. */
+const QUIZZES = {
+  grammar: [
+    { q: "Which one is correct?", o: ["I am agree.", "I agree."], right: 1, why: "“Agree” is a verb, so it doesn’t need “am”." },
+    { q: "Which one is correct?", o: ["Yesterday, I went to the market.", "Yesterday, I go to the market."], right: 0, why: "Yesterday is in the past: go becomes went." },
+    { q: "Which one is correct?", o: ["She have two brothers.", "She has two brothers."], right: 1, why: "With he, she and it, have becomes has." },
+    { q: "Which one is correct?", o: ["I have lived here since 2020.", "I live here since 2020."], right: 0, why: "With “since”, use the present perfect: have lived." },
+    { q: "Which one is correct?", o: ["I’m good in English.", "I’m good at English."], right: 1, why: "We say good at a subject or a skill." },
+    { q: "Which one is correct?", o: ["There are many people here.", "There is many people here."], right: 0, why: "“People” is plural, so we use are." },
+    { q: "Which one is correct?", o: ["He don’t like coffee.", "He doesn’t like coffee."], right: 1, why: "With he, she and it, use doesn’t." },
+    { q: "Which one is correct?", o: ["Let me think for a second.", "Let me to think for a second."], right: 0, why: "After “let me”, use the verb without to." }
+  ],
+  beginner: [
+    { q: "It is 9 in the morning. What do you say?", o: ["Good night", "Good morning", "Goodbye"], right: 1, why: "Good morning is for the start of the day. Good night is for bedtime." },
+    { q: "“How are you?”", o: ["I’m fine, thank you.", "I’m Sara.", "I’m from Morocco."], right: 0, why: "“How are you?” asks how you feel." },
+    { q: "She ___ a teacher.", o: ["am", "are", "is"], right: 2, why: "He, she and it go with is." },
+    { q: "Which number is fifteen?", o: ["50", "15", "5"], right: 1, why: "Fifteen is 15. Fifty is 50." },
+    { q: "Which day comes after Tuesday?", o: ["Wednesday", "Thursday", "Monday"], right: 0, why: "Monday, Tuesday, Wednesday." },
+    { q: "Your mother’s brother is your…", o: ["cousin", "uncle", "son"], right: 1, why: "Your uncle is the brother of your mother or father." }
+  ],
+  yassine: [
+    { q: "Why was Yassine silent in class?", o: ["He was tired.", "He was afraid to speak.", "He didn’t know any words."], right: 1, why: "He knew many words, but he was afraid to speak." },
+    { q: "What was his mistake?", o: ["He said “go”, not “went”.", "He said “market”, not “school”."], right: 0, why: "Yesterday is in the past, so the verb is went." },
+    { q: "What did the teacher do?", o: ["She laughed.", "She left the room.", "She smiled and helped him."], right: 2, why: "She said, “Good! You spoke.”" }
+  ],
+  suitcase: [
+    { q: "How did Adam go to his hotel?", o: ["By taxi", "By bus", "By train"], right: 1, why: "He took his suitcase and went to his hotel by bus." },
+    { q: "What was in the suitcase?", o: ["Children’s books and a teddy bear", "Men’s shirts", "Food"], right: 0, why: "The men’s shirts were in the other suitcase, with Emma." },
+    { q: "What is Emma’s job?", o: ["She is a doctor.", "She is a teacher.", "She works in a hotel."], right: 1, why: "She says, “I’m a teacher. The books are for my students.”" },
+    { q: "What colour is Adam’s new suitcase?", o: ["Black", "Red", "Yellow"], right: 2, why: "A bright yellow suitcase is easy to find." }
+  ],
+  offline: [
+    { q: "Why does everyone need cash?", o: ["Many cards do not work.", "The shops are closed."], right: 0, why: "Without the internet, many bank cards do not work." },
+    { q: "What happens at the airport?", o: ["The planes are empty.", "Many flights are late or cancelled."], right: 1, why: "Cancelled means it will not happen." },
+    { q: "What is nice about the evening?", o: ["People talk more and eat together.", "Everyone watches videos."], right: 0, why: "Families eat together and children play outside." }
+  ],
+  readday: [
+    { q: "Why did the writer keep delaying English?", o: ["It was too expensive.", "They thought it needed a lot of time."], right: 1, why: "“I always thought learning English needed a lot of time.”" },
+    { q: "How much did the writer read at first?", o: ["Just a few lines", "A whole book"], right: 0, why: "It was quick and easy, so it became a habit." },
+    { q: "“A habit” is something you do…", o: ["one time", "regularly"], right: 1, why: "A habit is something you do again and again." }
+  ],
+  house: [
+    { q: "How big is the house?", o: ["Small", "Very big"], right: 0, why: "“I live in a small house.”" },
+    { q: "Where does the family cook?", o: ["In the living room", "In the kitchen"], right: 1, why: "The kitchen is the room for cooking." },
+    { q: "How does the writer feel at home?", o: ["Safe and happy", "Bored"], right: 0, why: "“I feel safe and happy at home.”" }
+  ],
+  never: [
+    { q: "Mistakes are…", o: ["a reason to stop", "part of improvement"], right: 1, why: "Every mistake is part of improvement." },
+    { q: "What should you focus on?", o: ["Progress", "Perfection"], right: 0, why: "“Focus on progress instead of perfection.”" },
+    { q: "Which advice is in the text?", o: ["Listen to podcasts and read books.", "Study only at night."], right: 0, why: "Surround yourself with English as much as possible." }
+  ]
+};
 
+/* Shadowing: listen, then repeat */
 const SENTENCES = [
   "I am still learning English.",
   "Can you say that again, please?",
@@ -33,4 +76,41 @@ const SENTENCES = [
   "How do you say this in English?",
   "I practice speaking every day.",
   "Thank you for your help."
+];
+
+/* Listening: listen, then write */
+const DICTATION = [
+  "He was tired but very happy.",
+  "I think I have your suitcase.",
+  "They met in a small café.",
+  "The books are for my students.",
+  "Many flights are late today.",
+  "Families eat together at home."
+];
+
+/* Games. Pictures are emoji. */
+const PICTURES = [
+  ["apple", "🍎"], ["bread", "🍞"], ["water", "💧"], ["house", "🏠"], ["car", "🚗"], ["bus", "🚌"],
+  ["book", "📖"], ["phone", "📱"], ["key", "🔑"], ["clock", "⏰"], ["cat", "🐱"], ["dog", "🐶"],
+  ["fish", "🐟"], ["tree", "🌳"], ["sun", "☀️"], ["shoe", "👟"], ["egg", "🥚"], ["plane", "✈️"]
+];
+const SCRAMBLE = [
+  ["suitcase", "You put your clothes in it when you travel."],
+  ["teacher", "This person works in a school."],
+  ["kitchen", "The room where you cook."],
+  ["market", "A place to buy fruit and vegetables."],
+  ["morning", "The first part of the day."],
+  ["family", "Your parents, brothers and sisters."],
+  ["airport", "Planes leave from here."],
+  ["yesterday", "The day before today."]
+];
+const BUILDER = [
+  "She is a teacher",
+  "I went to the market yesterday",
+  "He doesn’t like coffee",
+  "Where do you live",
+  "There are two bedrooms in my house",
+  "I have a black suitcase",
+  "Can you help me please",
+  "My brother works in a bank"
 ];

@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practice | English Studies</title>
-<meta name="claude:search" content="Practice page from English Studies. Visitors listen to eight sentences and repeat them, learn three new words and answer an eight-question quiz on common grammar mistakes.">
-<meta name="description" content="Practise speaking English with shadowing, learn new words and fix common grammar mistakes.">
-<meta property="og:title" content="Practice | English Studies">
-<meta property="og:description" content="Practise speaking English with shadowing, learn new words and fix common grammar mistakes.">
-<meta property="og:image" content="assets/img/share.jpg">
+<title>Listening Practice | English Studies</title>
+<meta name="claude:search" content="Listening practice page. Visitors repeat sentences aloud, write down sentences they hear and get them corrected, and watch short videos filtered by type.">
+<meta name="description" content="Train your ear with short English videos, shadowing, and listen and write exercises.">
+<meta property="og:title" content="Listening Practice | English Studies">
+<meta property="og:description" content="Train your ear with short English videos, shadowing, and listen and write exercises.">
+<meta property="og:image" content="https://afntaouessmohamed-cyber.github.io/website/assets/img/share.jpg">
+<meta property="og:url" content="https://afntaouessmohamed-cyber.github.io/website/listening.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#011f60">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
@@ -22,17 +25,19 @@
     <a class="brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="50" height="50"><span>English <b>Studies</b></span></a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
-      <a href="practice.html" aria-current="page">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html" aria-current="page">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="page">
-  <div class="in"><h1>Practise for five minutes</h1><p class="lead">Speak first, learn three words, then check your grammar.</p></div>
+  <div class="in"><h1>Train your ear</h1><p class="lead">Listen first without reading. Then repeat, write, and check.</p><nav class="jump" aria-label="On this page"><a href="#speak">Shadowing</a><a href="#dictation">Listen and write</a><a href="#videos">Videos and podcasts</a></nav></div>
   <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#0c1836" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
 </section>
 <section class="band speak" id="speak">
@@ -50,25 +55,30 @@
     </div>
   </div>
 </section>
-<section class="band" id="words" style="background:var(--paper)">
-  <div class="in">
-    <div class="head"><h2>Three new words</h2></div>
-    <ul class="words">
-      <li><strong>offline</strong>not connected to the internet<em>My phone is offline on the plane.</em></li>
-      <li><strong>cancelled</strong>it will not happen<em>The flight to Paris is cancelled.</em></li>
-      <li><strong>cash</strong>paper money and coins<em>I pay for coffee with cash.</em></li>
-    </ul>
-  </div>
-</section>
-<section class="band quiz">
-  <div class="in">
-    <img class="art" src="assets/img/mascot-think.png" alt="" width="640" height="600">
-    <div>
-      <h2>Which one is correct?</h2>
-      <div id="quiz"></div>
+<section class="band alt dict" id="dictation">
+  <div class="in two">
+    <div><h2>Listen and write</h2><p class="lead">Hear the sentence as many times as you need. Write it, then check every word. Capital letters and full stops don’t matter.</p></div>
+    <div class="check">
+      <p class="count"></p>
+      <div class="row"><button class="btn navy" data-rate="0.9">Listen</button><button class="btn line" data-rate="0.6">Listen slowly</button></div>
+      <form autocomplete="off"><label for="d-in">What do you hear?<input id="d-in" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="btn">Check</button></form>
+      <div class="fb" aria-live="polite"></div>
+      <button class="more" style="border:0;background:none;text-decoration:underline;padding-inline:0" data-nextline>Next sentence</button>
     </div>
   </div>
 </section>
+<section class="band" id="videos">
+  <div class="in">
+    <div class="head"><h2>Videos and podcasts</h2></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter videos"></div>
+    <ul class="vids" id="vids"></ul>
+    <noscript><p>Please turn on JavaScript to see the videos, or watch them on our TikTok page.</p></noscript>
+  </div>
+</section>
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="bar"><h2 id="ptitle">Video</h2><button>Close</button></div>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <section class="band follow" id="follow">
   <div class="in">
@@ -91,10 +101,12 @@
   <div class="in">
     <img src="assets/img/logo.webp" alt="English Studies. Learn English, achieve more." width="120" height="120" loading="lazy">
     <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
-      <a href="practice.html">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
     <p>© 2026 English Studies</p>
   </div>

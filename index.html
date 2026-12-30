@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Studies</title>
-<meta name="claude:search" content="Home page of English Studies, a free website for learning English. Visitors answer grammar questions, watch short vertical video lessons, read an easy story and practise speaking. Navy, red and yellow, with a large illustration of London.">
-<meta name="description" content="Learn English with short stories, podcasts, quizzes and speaking practice in easy English. Free.">
+<meta name="claude:search" content="Home page of English Studies, a free website for learning English. It leads to six sections: beginner level, stories, grammar, reading, listening practice and games. Navy, red and yellow, with a large illustration of London.">
+<meta name="description" content="Learn English step by step: beginner lessons, stories, grammar, reading, listening practice and games. Free.">
 <meta property="og:title" content="English Studies">
-<meta property="og:description" content="Learn English with short stories, podcasts, quizzes and speaking practice in easy English. Free.">
-<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:description" content="Learn English step by step: beginner lessons, stories, grammar, reading, listening practice and games. Free.">
+<meta property="og:image" content="https://afntaouessmohamed-cyber.github.io/website/assets/img/share.jpg">
+<meta property="og:url" content="https://afntaouessmohamed-cyber.github.io/website/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#011f60">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
@@ -22,10 +25,12 @@
     <a class="brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="50" height="50"><span>English <b>Studies</b></span></a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
-      <a href="practice.html">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
   </div>
 </header>
@@ -34,25 +39,35 @@
 <section class="hero">
   <div class="txt">
     <h1>Learn English, a little every day</h1>
-    <p class="lead">Short stories, podcasts and speaking practice in easy English. Everything here is free.</p>
-    <div class="row"><a class="btn" href="stories.html">Read a story</a><a class="btn line" href="practice.html#speak">Practise speaking</a></div>
+    <p class="lead">Lessons, stories, listening and games in easy English. Everything here is free.</p>
+    <div class="row"><a class="btn" href="beginner.html">Start as a beginner</a><a class="btn line" href="stories.html">Read a story</a></div>
   </div>
   <div class="pic"><img src="assets/img/hero-london.webp" alt="Emma and Adam from our story The Wrong Suitcase, walking by the Thames near Big Ben" width="1080" height="1400"></div>
-  <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#ffc83b" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
+  <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#fff" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
 </section>
-<section class="band quiz">
+<section class="band">
+  <div class="in">
+    <h2>What do you want to practise today?</h2>
+    <ul class="six">
+      <li><a href="beginner.html"><strong>Beginner level</strong><span>The alphabet, numbers and first conversations</span></a></li>
+      <li><a href="stories.html"><strong>Stories</strong><span>Three short stories to read, hear and watch</span></a></li>
+      <li><a href="grammar.html"><strong>Grammar</strong><span>Six simple rules with clear examples</span></a></li>
+      <li><a href="reading.html"><strong>Reading</strong><span>Short texts with questions after each one</span></a></li>
+      <li><a href="listening.html"><strong>Listening Practice</strong><span>Videos, shadowing, and listen and write</span></a></li>
+      <li><a href="games.html"><strong>Games</strong><span>Match pairs, find words, build sentences</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="band quiz" id="quiz">
   <div class="in">
     <img class="art" src="assets/img/mascot-think.png" alt="" width="640" height="600">
-    <div>
-      <h2>Which one is correct?</h2>
-      <div id="quiz"></div>
-    </div>
+    <div><h2>Check your grammar</h2><div data-quiz="grammar"></div></div>
   </div>
 </section>
 
 <section class="band">
   <div class="in">
-    <div class="head"><h2>Watch a short lesson</h2><a class="more" href="videos.html">See all videos</a></div>
+    <div class="head"><h2>Watch a short lesson</h2><a class="more" href="listening.html#videos">See all videos</a></div>
     <ul class="vids" id="vids" data-max="4"></ul>
   </div>
 </section>
@@ -68,20 +83,6 @@
       <h2>The Boy Who Said It Wrong</h2>
       <blockquote>Yassine was afraid to speak English. He knew many words, but he always stayed silent. One day, his teacher asked, “What did you do yesterday?”</blockquote>
       <div class="row"><a class="btn navy" href="stories.html#yassine">Read the whole story</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="band speak">
-  <div class="in">
-    <div>
-      <h2>Say it out loud</h2>
-      <p class="lead">Shadowing is simple: listen to a sentence, then repeat it with the same rhythm. Eight sentences take about two minutes.</p>
-    </div>
-    <div class="card">
-      <p class="n">Sentence 1 of 8</p>
-      <p class="say">I am still learning English.</p>
-      <a class="btn go" href="practice.html#speak">Start practising</a>
     </div>
   </div>
 </section>
@@ -107,10 +108,12 @@
   <div class="in">
     <img src="assets/img/logo.webp" alt="English Studies. Learn English, achieve more." width="120" height="120" loading="lazy">
     <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
-      <a href="practice.html">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
     <p>© 2026 English Studies</p>
   </div>

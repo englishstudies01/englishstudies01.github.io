@@ -2,8 +2,17 @@
 
 A static website with no build step. Open `index.html`, or host the folder on any static host such as GitHub Pages.
 
-- `index.html`, `videos.html`, `stories.html`, `practice.html`: the pages
-- `js/data.js`: videos, quiz questions and shadowing sentences. Edit this file to add content.
+| Page | Section |
+| --- | --- |
+| `index.html` | Home |
+| `beginner.html` | Beginner level |
+| `stories.html` | Stories |
+| `grammar.html` | Grammar |
+| `reading.html` | Reading |
+| `listening.html` | Listening Practice |
+| `games.html` | Games |
+
+- `js/data.js`: videos, quiz questions, sentences and game words. Edit this file to add content.
 - `css/style.css`: the design. Brand colours are at the top.
 - `assets/`: videos, images and the Poppins font (SIL Open Font License)
 

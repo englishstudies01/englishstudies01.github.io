@@ -1,13 +1,60 @@
 {
   const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const mix = list => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
 
-  /* Mobile menu */
+  /* ---------- Menu ---------- */
   const menu = $(".menu"), nav = $("#nav");
-  menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));
+
+  /* ---------- Voice: the browser reads English text aloud ---------- */
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const say = (text, rate, done = () => {}) => {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text), voices = speechSynthesis.getVoices();
+    u.voice = voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
+    u.lang = "en-GB"; u.rate = rate;
+    u.onend = () => done(true);
+    u.onerror = e => done(e.error === "interrupted" || e.error === "canceled");
+    say.now = u; /* keeps a reference so the end event always fires */
+    speechSynthesis.speak(u);
+  };
+  addEventListener("pagehide", () => { if (canSpeak) speechSynthesis.cancel(); });
+
+  /* Any element with data-say is a button that speaks */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-say]");
+    if (!b || !canSpeak) return;
+    for (const x of $$(".on[data-say]")) x.classList.remove("on");
+    b.classList.add("on");
+    say(b.dataset.say || b.textContent, .85, () => b.classList.remove("on"));
   });
 
-  /* Video grid and player */
+  /* Buttons that read a whole text */
+  let playing = null;
+  for (const b of $$("[data-read]")) {
+    const label = b.textContent;
+    if (!canSpeak) { b.hidden = true; continue; }
+    const reset = () => { b.textContent = label; if (playing === b) playing = null; };
+    b.addEventListener("click", () => {
+      if (playing === b) { reset(); speechSynthesis.cancel(); return; }
+      if (playing) playing.textContent = label;
+      playing = b; b.textContent = "Stop";
+      const lines = $$("p", document.getElementById(b.dataset.read)).map(p => p.textContent);
+      const step = k => {
+        if (playing !== b) return;
+        if (k === lines.length) return reset();
+        say(lines[k], .88, ok => { if (playing === b) ok ? step(k + 1) : reset(); });
+      };
+      step(0);
+    });
+  }
+
+  /* ---------- Videos ---------- */
   const grid = $("#vids");
   if (grid) {
     const max = Number(grid.dataset.max) || VIDEOS.length;
@@ -19,22 +66,6 @@
         </button></li>`).join("");
     };
     draw("");
-
-    const box = $("#player"), film = $("video", box);
-    grid.addEventListener("click", e => {
-      const b = e.target.closest(".vid");
-      if (!b) return;
-      const v = VIDEOS.find(x => x.id === b.dataset.id);
-      $("h2", box).textContent = v.title;
-      film.poster = `assets/img/poster-${v.id}.webp`;
-      film.src = `assets/video/${v.id}.mp4`;
-      box.showModal();
-      film.play().catch(() => {});
-    });
-    $("button", box).addEventListener("click", () => box.close());
-    box.addEventListener("click", e => { if (e.target === box) box.close(); });
-    box.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
-
     const chips = $("#chips");
     if (chips) {
       chips.innerHTML = ["", ...new Set(VIDEOS.map(v => v.type))]
@@ -47,55 +78,58 @@
       });
     }
   }
+  const box = $("#player");
+  if (box) {
+    const film = $("video", box);
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-id]");
+      if (!b) return;
+      const v = VIDEOS.find(x => x.id === b.dataset.id);
+      if (canSpeak) speechSynthesis.cancel();
+      $("h2", box).textContent = v.title;
+      film.poster = `assets/img/poster-${v.id}.webp`;
+      film.src = `assets/video/${v.id}.mp4`;
+      box.showModal();
+      film.play().catch(() => {});
+    });
+    $("button", box).addEventListener("click", () => box.close());
+    box.addEventListener("click", e => { if (e.target === box) box.close(); });
+    box.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
+  }
 
-  /* Quiz */
-  const quiz = $("#quiz");
-  if (quiz) {
+  /* ---------- Quizzes ---------- */
+  for (const el of $$("[data-quiz]")) {
+    const list = QUIZZES[el.dataset.quiz];
     let n = 0, score = 0;
     const ask = focus => {
-      const q = QUESTIONS[n];
-      quiz.innerHTML = `<p class="ask" tabindex="-1">Question ${n + 1} of ${QUESTIONS.length}</p>
-        <div class="opts">${[q.a, q.b].map((t, i) => `<button class="opt" data-i="${i}"><i>${"AB"[i]}</i>${t}</button>`).join("")}</div>
+      const q = list[n];
+      el.innerHTML = `<p class="count">Question ${n + 1} of ${list.length}</p><p class="ask" tabindex="-1">${q.q}</p>
+        <div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}"><i>${"ABCD"[i]}</i>${t}</button>`).join("")}</div>
         <div class="fb" aria-live="polite"></div>`;
-      if (focus) $(".ask", quiz).focus({ preventScroll: true });
+      if (focus) $(".ask", el).focus({ preventScroll: true });
     };
-    quiz.addEventListener("click", e => {
+    el.addEventListener("click", e => {
       const opt = e.target.closest(".opt");
       if (opt) {
-        const q = QUESTIONS[n], ok = Number(opt.dataset.i) === q.right;
+        const q = list[n], ok = Number(opt.dataset.i) === q.right;
         if (ok) score++;
-        quiz.querySelectorAll(".opt").forEach((o, i) => { o.disabled = true; if (i === q.right) o.classList.add("yes"); });
+        $$(".opt", el).forEach((o, i) => { o.disabled = true; if (i === q.right) o.classList.add("yes"); });
         if (!ok) opt.classList.add("no");
-        $(".fb", quiz).innerHTML = `<strong>${ok ? "Correct!" : "Not quite."}</strong>${q.why}<br>
-          <button class="btn navy" data-next>${n + 1 < QUESTIONS.length ? "Next question" : "See my score"}</button>`;
-        $("[data-next]", quiz).focus({ preventScroll: true });
+        $(".fb", el).innerHTML = `<strong>${ok ? "Correct!" : "Not quite."}</strong>${q.why}<br>
+          <button class="btn navy" data-next>${n + 1 < list.length ? "Next question" : "See my score"}</button>`;
+        $("[data-next]", el).focus({ preventScroll: true });
       } else if (e.target.closest("[data-next]")) {
-        if (++n < QUESTIONS.length) return ask(true);
-        quiz.innerHTML = `<p class="ask" tabindex="-1">Your score: ${score} out of ${QUESTIONS.length}</p>
-          <p>${score === QUESTIONS.length ? "Perfect. Now try saying the correct sentences out loud." : "A mistake is not the end. It is a step. Try again and beat your score."}</p>
+        if (++n < list.length) return ask(true);
+        el.innerHTML = `<p class="ask" tabindex="-1">Your score: ${score} out of ${list.length}</p>
+          <p>${score === list.length ? "Perfect. Now say the correct answers out loud." : "A mistake is not the end. It is a step. Try again and beat your score."}</p>
           <div class="row"><button class="btn navy" data-again>Try again</button></div>`;
-        $(".ask", quiz).focus({ preventScroll: true });
+        $(".ask", el).focus({ preventScroll: true });
       } else if (e.target.closest("[data-again]")) { n = score = 0; ask(true); }
     });
     ask();
   }
 
-  /* Read text aloud with the browser's own English voice */
-  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-  const say = (text, rate, done) => {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const voices = speechSynthesis.getVoices();
-    u.voice = voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
-    u.lang = "en-GB";
-    u.rate = rate;
-    u.onend = () => done(true);
-    u.onerror = e => done(false, e.error);
-    say.now = u; /* keeps a reference so the end event always fires */
-    speechSynthesis.speak(u);
-  };
-
-  /* Shadowing */
+  /* ---------- Shadowing ---------- */
   const card = $("#shadow");
   if (card) {
     const go = $(".go", card), prev = $("[data-prev]", card), next = $("[data-nextline]", card), msg = $(".msg", card);
@@ -110,45 +144,142 @@
     };
     go.addEventListener("click", () => {
       const me = ++run;
-      const turn = () => {
+      const turn = ok => {
         if (me !== run) return;
         go.disabled = true; go.textContent = "Your turn";
-        msg.textContent = "Say it out loud now.";
+        msg.textContent = ok ? "Say it out loud now." : "No voice on this browser. Read the sentence out loud.";
         timer = setTimeout(() => {
           go.disabled = false; go.textContent = "Listen again";
           msg.textContent = i === SENTENCES.length - 1 ? "Great job! See you next time." : "Ready? Go to the next sentence.";
         }, 1800 + SENTENCES[i].length * 60);
       };
-      if (!canSpeak) { turn(); msg.textContent = "No voice on this browser. Read the sentence out loud."; return; }
+      if (!canSpeak) return turn(false);
       msg.textContent = "Listen…";
-      say(SENTENCES[i], .85, ok => {
-        if (me !== run) return;
-        turn();
-        if (!ok) msg.textContent = "No voice on this browser. Read the sentence out loud.";
-      });
+      say(SENTENCES[i], .85, turn);
     });
     prev.addEventListener("click", () => { i--; show(); });
     next.addEventListener("click", () => { i++; show(); });
     show();
   }
 
-  /* Listen buttons on the stories page */
-  let playing = null;
-  document.querySelectorAll("[data-read]").forEach(b => {
-    if (!canSpeak) { b.hidden = true; return; }
-    const reset = () => { b.textContent = "Listen to the story"; if (playing === b) playing = null; };
-    b.addEventListener("click", () => {
-      if (playing === b) { speechSynthesis.cancel(); return reset(); }
-      if (playing) playing.textContent = "Listen to the story";
-      playing = b; b.textContent = "Stop";
-      const lines = [...document.getElementById(b.dataset.read).querySelectorAll("p")].map(p => p.textContent);
-      const step = k => {
-        if (playing !== b) return;
-        if (k === lines.length) return reset();
-        say(lines[k], .9, ok => { if (playing === b) ok ? step(k + 1) : reset(); });
-      };
-      step(0);
+  /* ---------- Listen and write ---------- */
+  const dic = $("#dictation");
+  if (dic) {
+    const form = $("form", dic), input = $("input", dic), out = $(".fb", dic), next = $("[data-nextline]", dic);
+    const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").trim().split(/\s+/);
+    let i = 0;
+    const show = () => {
+      $(".count", dic).textContent = `Sentence ${i + 1} of ${DICTATION.length}`;
+      input.value = ""; out.textContent = "";
+      next.textContent = i === DICTATION.length - 1 ? "Start again" : "Next sentence";
+    };
+    for (const b of $$("[data-rate]", dic)) b.addEventListener("click", () => {
+      if (canSpeak) say(DICTATION[i], Number(b.dataset.rate), ok => { if (!ok) out.textContent = "No voice on this browser. Try another browser to hear the sentence."; });
+      else out.textContent = "No voice on this browser. Try another browser to hear the sentence.";
+      input.focus({ preventScroll: true });
     });
-  });
-  addEventListener("pagehide", () => { if (canSpeak) speechSynthesis.cancel(); });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const mine = plain(input.value), words = DICTATION[i].split(" ");
+      if (!mine[0]) { out.textContent = "Listen first, then write what you hear."; return; }
+      const same = plain(DICTATION[i]).join(" ") === mine.join(" ");
+      out.innerHTML = `<strong>${same ? "Correct!" : "Almost. The red words are missing or different."}</strong><p class="line"></p>`;
+      const line = $(".line", out);
+      for (const w of words) {
+        const s = document.createElement("span");
+        s.textContent = w + " ";
+        if (!mine.includes(plain(w)[0])) s.className = "bad";
+        line.append(s);
+      }
+    });
+    next.addEventListener("click", () => { i = (i + 1) % DICTATION.length; show(); input.focus({ preventScroll: true }); });
+    show();
+  }
+
+  /* ---------- Introduce yourself ---------- */
+  const intro = $("#intro");
+  if (intro) {
+    const draw = () => {
+      const v = id => $("#" + id).value.trim();
+      const text = `Hello! My name is ${v("i-name") || "Sara"}. I am from ${v("i-from") || "Morocco"}. I live in ${v("i-city") || "Agadir"}. I like ${v("i-like") || "music"}. Nice to meet you!`;
+      $("#i-text").textContent = text;
+      $("#i-say").dataset.say = text;
+    };
+    intro.addEventListener("input", draw);
+    intro.addEventListener("submit", e => e.preventDefault());
+    draw();
+  }
+
+  /* ---------- Game: match the pairs ---------- */
+  const pairs = $("#pairs");
+  if (pairs) {
+    const board = $(".board", pairs), info = $(".info", pairs);
+    let open = [], left = 0, moves = 0, wait = false;
+    const start = () => {
+      const six = mix(PICTURES).slice(0, 6);
+      open = []; left = 6; moves = 0; wait = false;
+      board.innerHTML = mix(six.flatMap(([w, p]) => [{ w, t: p, k: "pic" }, { w, t: w, k: "word" }]))
+        .map((c, n) => `<button class="tile" data-w="${c.w}" data-t="${c.t}" data-k="${c.k}" aria-label="Card ${n + 1}, closed"></button>`).join("");
+      info.textContent = "Find a picture and its word.";
+    };
+    const face = (b, up) => {
+      b.classList.toggle("up", up); b.classList.toggle(b.dataset.k, up);
+      b.textContent = up ? b.dataset.t : "";
+      b.setAttribute("aria-label", up ? (b.dataset.k === "pic" ? "Picture of " + b.dataset.w : b.dataset.w) : "Closed card");
+    };
+    board.addEventListener("click", e => {
+      const b = e.target.closest(".tile");
+      if (!b || wait || b.classList.contains("up")) return;
+      face(b, true); open.push(b);
+      if (open.length < 2) return;
+      moves++;
+      const [x, y] = open; open = [];
+      if (x.dataset.w === y.dataset.w) {
+        x.classList.add("done"); y.classList.add("done"); left--;
+        if (canSpeak) say(x.dataset.w, .85);
+        info.textContent = left ? `Yes, “${x.dataset.w}”! ${left} to find.` : `Well done! You found all the pairs in ${moves} moves.`;
+      } else {
+        wait = true; info.textContent = "Not a pair. Try again.";
+        setTimeout(() => { if (x.isConnected) { face(x, false); face(y, false); wait = false; } }, 1000);
+      }
+    });
+    $("[data-new]", pairs).addEventListener("click", start);
+    start();
+  }
+
+  /* ---------- Games: put the letters / the words in order ---------- */
+  const order = (el, items, split, glue, clue) => {
+    if (!el) return;
+    const slot = $(".slot", el), pool = $(".pool", el), info = $(".info", el), next = $("[data-nextline]", el);
+    let i = 0, set = mix(items);
+    const check = () => {
+      const got = [...slot.children].map(b => b.textContent).join(glue), want = split(set[i]).join(glue);
+      el.classList.remove("win", "lose");
+      if (pool.children.length) { info.textContent = ""; return; }
+      const ok = got === want;
+      el.classList.add(ok ? "win" : "lose");
+      info.textContent = ok ? "Correct!" : "Not yet. Tap a piece to send it back.";
+      if (ok) { for (const b of slot.children) b.disabled = true; if (canSpeak) say(want, .85); }
+    };
+    const show = () => {
+      const parts = split(set[i]);
+      let m = mix(parts);
+      for (let t = 0; m.join(glue) === parts.join(glue) && t < 9; t++) m = mix(parts);
+      $(".count", el).textContent = `${i + 1} of ${set.length}`;
+      $(".clue", el).textContent = clue(set[i]);
+      slot.replaceChildren(); pool.replaceChildren(...m.map(t => { const b = document.createElement("button"); b.className = "piece"; b.textContent = t; return b; }));
+      check();
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest(".piece");
+      if (!b) return;
+      (b.parentNode === pool ? slot : pool).append(b);
+      check();
+      if (!b.disabled) b.focus({ preventScroll: true });
+    });
+    next.addEventListener("click", () => { if (++i === set.length) { i = 0; set = mix(items); } show(); });
+    show();
+  };
+  order($("#scramble"), SCRAMBLE, x => [...x[0]], "", x => x[1]);
+  order($("#builder"), BUILDER, x => x.split(" "), " ", () => "Make a correct sentence.");
 }

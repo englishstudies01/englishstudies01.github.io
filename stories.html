@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stories | English Studies</title>
-<meta name="claude:search" content="Reading page from English Studies with very short stories in easy English. Visitors read, listen to the text read aloud and learn the new words beside each story.">
-<meta name="description" content="Read and listen to very short stories in easy English, with new words explained.">
+<meta name="claude:search" content="Stories page with three short stories in easy English. Visitors read, listen to the text, watch the video version, learn new words and answer questions.">
+<meta name="description" content="Short stories in easy English to read, listen to and watch, with new words and questions.">
 <meta property="og:title" content="Stories | English Studies">
-<meta property="og:description" content="Read and listen to very short stories in easy English, with new words explained.">
-<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:description" content="Short stories in easy English to read, listen to and watch, with new words and questions.">
+<meta property="og:image" content="https://afntaouessmohamed-cyber.github.io/website/assets/img/share.jpg">
+<meta property="og:url" content="https://afntaouessmohamed-cyber.github.io/website/stories.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#011f60">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
@@ -22,25 +25,27 @@
     <a class="brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="50" height="50"><span>English <b>Studies</b></span></a>
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html" aria-current="page">Stories</a>
-      <a href="practice.html">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="page">
-  <div class="in"><h1>Very short stories</h1><p class="lead">Read the story once. Then press listen and read along.</p></div>
+  <div class="in"><h1>Very short stories</h1><p class="lead">Read the story once. Then press listen and read along.</p><nav class="jump" aria-label="On this page"><a href="#yassine">The Boy Who Said It Wrong</a><a href="#suitcase">The Wrong Suitcase</a><a href="#offline">One Day Without the Internet</a></nav></div>
   <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#ece4d6" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
 </section>
 <section class="band tale" id="yassine">
-  <article class="in story">
-    <img src="assets/img/story-classroom.webp" alt="A boy raises his hand in class while his teacher smiles" width="1080" height="352">
+  <article class="in reading">
     <div class="text">
+      <span class="lv">Easy</span>
       <h2>The Boy Who Said It Wrong</h2>
-      <div id="t1">
+      <div id="t-yassine">
         <p>Yassine was afraid to speak English. He knew many words, but he always stayed silent.</p>
         <p>One day, his teacher asked, “What did you do yesterday?”</p>
         <p>Yassine took a deep breath and said, “Yesterday, I go to the market.”</p>
@@ -50,30 +55,70 @@
         <p>That night, he wrote the word <strong>went</strong> in his notebook. The next day, he raised his hand again. And the next day, too.</p>
         <p>One year later, a new student was afraid to speak. Yassine sat next to him and said, “Make your mistake. I made mine first.”</p>
       </div>
-      <div class="row"><button class="btn navy" data-read="t1">Listen to the story</button></div>
+      <div class="row"><button class="btn navy" data-read="t-yassine">Listen to the story</button><button class="btn" data-id="mistake">Watch the video</button></div>
     </div>
-    <aside>
-      <div><h3>The lesson</h3><p>A mistake is not the end. It is a step.</p></div>
-      <div><h3>New words</h3>
-        <dl><div><dt>go, went</dt><dd>“Went” is the past of “go”.</dd></div><div><dt>silent</dt><dd>not speaking</dd></div><div><dt>raise your hand</dt><dd>put your hand up to speak in class</dd></div></dl></div>
-      <div><h3>Your turn</h3><p>What did you do yesterday? Answer in one sentence.</p></div>
-    </aside>
+    <div class="side">
+      <img src="assets/img/story-classroom.webp" alt="A boy raises his hand in class while his teacher smiles" width="1080" height="352" loading="lazy">
+      <div class="check"><h3>New words</h3><dl><div><dt>go, went</dt><dd>“Went” is the past of “go”.</dd></div><div><dt>silent</dt><dd>not speaking</dd></div><div><dt>raise your hand</dt><dd>put your hand up to speak in class</dd></div></dl></div>
+      <div class="check"><h3>Did you understand?</h3><div data-quiz="yassine"></div></div>
+      <p><strong>The lesson:</strong> A mistake is not the end. It is a step.</p>
+    </div>
   </article>
 </section>
-<section class="band" id="read-every-day">
-  <article class="in story side">
-    <img src="assets/img/story-reading.webp" alt="A young woman writes in a notebook next to a stack of English books" width="448" height="255" loading="lazy">
+<section class="band white" id="suitcase">
+  <article class="in reading">
     <div class="text">
-      <h2>Read Every Day</h2>
-      <div id="t2">
-        <p>I always thought learning English needed a lot of time, so I kept delaying it. One day, I tried something simple. I read just a few lines. It was quick and easy. I did it again the next day. Slowly, it became a habit.</p>
-        <p>I started to understand more words, and reading felt natural. I realised I did not need big plans, I just needed daily practice.</p>
-        <p>When you read a little daily, your confidence grows and your skills become stronger over time.</p>
+      <span class="lv">A2</span>
+      <h2>The Wrong Suitcase</h2>
+      <div id="t-suitcase">
+        <p>Adam arrived in London on a cold Monday evening. He was tired, but very happy. It was his first trip to England.</p>
+        <p>He took his black suitcase and went to his hotel by bus.</p>
+        <p>In his room, Adam opened the suitcase. There were only children’s books and a small teddy bear! “Oh no! This isn’t my suitcase!”</p>
+        <p>Adam found a card with a name and a phone number. “Hello, is that Emma Brown? I think I have your suitcase.”</p>
+        <p>“Really? Thank you! I have a black suitcase too, but it is full of men’s shirts!”</p>
+        <p>They met the next morning in a small café. “I’m a teacher,” said Emma. “The books are for my students, and the teddy bear is for my daughter. You saved my week! Can I buy you breakfast?”</p>
+        <p>“Yes, please! I’m very hungry.”</p>
+        <p>They ate, talked and laughed for two hours. Then Emma showed Adam the city. “London is beautiful!”</p>
+        <p>Before he went home, Adam bought a bright yellow suitcase. “Now I will never make the same mistake. But it was the best mistake of my life!”</p>
       </div>
-      <div class="row"><button class="btn navy" data-read="t2">Listen to the story</button></div>
+      <div class="row"><button class="btn navy" data-read="t-suitcase">Listen to the story</button><button class="btn" data-id="suitcase">Watch the video</button></div>
+    </div>
+    <div class="side">
+      <img src="assets/img/story-cafe.webp" alt="Adam and Emma laugh over breakfast in a café with a view of Big Ben" width="1080" height="810" loading="lazy">
+      <div class="check"><h3>New words</h3><dl><div><dt>suitcase</dt><dd>a bag for your clothes when you travel</dd></div><div><dt>full of</dt><dd>with a lot of something inside</dd></div><div><dt>hungry</dt><dd>you want to eat</dd></div><div><dt>bright</dt><dd>with a strong colour</dd></div></dl></div>
+      <div class="check"><h3>Did you understand?</h3><div data-quiz="suitcase"></div></div>
+      
     </div>
   </article>
 </section>
+<section class="band alt" id="offline">
+  <article class="in reading">
+    <div class="text">
+      <span class="lv">Easy</span>
+      <h2>One Day Without the Internet</h2>
+      <div id="t-offline">
+        <p>What if the internet stopped for one day?</p>
+        <p>At seven in the morning, you wake up. There is no internet on your phone. No messages, no videos, no games online. The morning is very quiet.</p>
+        <p>At nine, you go to the bank. The cash machine is out of service. Many cards do not work. Everyone needs cash!</p>
+        <p>At eleven, you are at the airport. Many flights are late or cancelled.</p>
+        <p>At two in the afternoon, you are at work. There are no emails and no video calls. Work is very slow!</p>
+        <p>At seven in the evening, you are at home. But something nice happens. People talk more. Families eat together. Children play outside.</p>
+        <p>Could you live one day offline?</p>
+      </div>
+      <div class="row"><button class="btn navy" data-read="t-offline">Listen to the story</button><button class="btn" data-id="offline">Watch the video</button></div>
+    </div>
+    <div class="side">
+      <img src="assets/img/story-family.webp" alt="A family sits at a table with bread and tea" width="948" height="432" loading="lazy">
+      <div class="check"><h3>New words</h3><dl><div><dt>offline</dt><dd>not connected to the internet</dd></div><div><dt>cancelled</dt><dd>it will not happen</dd></div><div><dt>cash</dt><dd>paper money and coins</dd></div></dl></div>
+      <div class="check"><h3>Did you understand?</h3><div data-quiz="offline"></div></div>
+      
+    </div>
+  </article>
+</section>
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="bar"><h2 id="ptitle">Video</h2><button>Close</button></div>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <section class="band follow" id="follow">
   <div class="in">
@@ -96,10 +141,12 @@
   <div class="in">
     <img src="assets/img/logo.webp" alt="English Studies. Learn English, achieve more." width="120" height="120" loading="lazy">
     <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="videos.html">Videos</a>
+      <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
-      <a href="practice.html">Practice</a>
+      <a href="grammar.html">Grammar</a>
+      <a href="reading.html">Reading</a>
+      <a href="listening.html">Listening Practice</a>
+      <a href="games.html">Games</a>
     </nav>
     <p>© 2026 English Studies</p>
   </div>
