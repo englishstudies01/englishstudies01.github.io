@@ -1,5 +1,5 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
-const CACHE = "english-studies-3";
+const CACHE = "english-studies-4";
 const FILES = [
   "./",
   "about.html",
@@ -37,9 +37,14 @@ const FILES = [
   "assets/img/poster-suitcase.webp",
   "assets/img/poster-time.webp",
   "assets/img/read-house.webp",
+  "assets/img/story-bus.svg",
   "assets/img/story-cafe.webp",
+  "assets/img/story-cake.svg",
   "assets/img/story-classroom.webp",
   "assets/img/story-family.webp",
+  "assets/img/story-key.svg",
+  "assets/img/story-phone.svg",
+  "assets/img/story-piano.svg",
   "assets/img/story-reading.webp"
 ];
 addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => skipWaiting())));
