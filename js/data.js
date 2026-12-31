@@ -25,6 +25,17 @@ const QUIZZES = {
     { q: "Which one is correct?", o: ["He don’t like coffee.", "He doesn’t like coffee."], right: 1, why: "With he, she and it, use doesn’t." },
     { q: "Which one is correct?", o: ["Let me think for a second.", "Let me to think for a second."], right: 0, why: "After “let me”, use the verb without to." }
   ],
+  grammar2: [
+    { q: "Which one is correct?", o: ["I want a coffee.", "I am wanting a coffee."], right: 0, why: "We don’t normally use “want” with -ing." },
+    { q: "Which one is correct?", o: ["Be quiet! The baby sleeps.", "Be quiet! The baby is sleeping."], right: 1, why: "It is happening now, so use is + sleeping." },
+    { q: "Which one is correct?", o: ["I will call you tomorrow.", "I will to call you tomorrow."], right: 0, why: "After “will”, use the verb without “to”." },
+    { q: "Which one is correct?", o: ["Where you live?", "Where do you live?"], right: 1, why: "Questions in the present need “do” or “does”." },
+    { q: "Which one is correct?", o: ["He can speaks three languages.", "He can speak three languages."], right: 1, why: "After “can”, the verb has no “s”." },
+    { q: "Which one is correct?", o: ["How many brothers do you have?", "How much brothers do you have?"], right: 0, why: "You can count brothers, so use “many”." },
+    { q: "Which one is correct?", o: ["This hotel is more cheaper.", "This hotel is cheaper."], right: 1, why: "Cheap is a short word: cheaper, without “more”." },
+    { q: "Which one is correct?", o: ["This phone is mine.", "This phone is my."], right: 0, why: "“Mine” stands alone. “My” needs a thing: my phone." },
+    { q: "Which one is correct?", o: ["She is in home.", "She is at home."], right: 1, why: "We say “at home”." }
+  ],
   beginner: [
     { q: "It is 9 in the morning. What do you say?", o: ["Good night", "Good morning", "Goodbye"], right: 1, why: "Good morning is for the start of the day. Good night is for bedtime." },
     { q: "“How are you?”", o: ["I’m fine, thank you.", "I’m Sara.", "I’m from Morocco."], right: 0, why: "“How are you?” asks how you feel." },
