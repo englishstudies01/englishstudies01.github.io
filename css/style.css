@@ -185,7 +185,8 @@ dl{margin:0;display:grid;gap:12px}dt{font-weight:700;color:var(--navy)}dd{margin
 /* Home: the sections */
 .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin-top:36px}
 .six a{display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:24px;border-radius:20px;text-decoration:none;background:var(--navy);color:#fff}
-.six strong{font-size:25px;line-height:1.2}
+.six .ico{flex:none;max-width:100%;margin-bottom:auto}
+.six strong{margin-top:18px;font-size:25px;line-height:1.2}
 .six span{margin-top:6px}
 .six li:nth-child(2) a{background:var(--cream);color:var(--ink)}
 .six li:nth-child(3) a{background:var(--red)}
