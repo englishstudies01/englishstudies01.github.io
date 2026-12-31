@@ -7,6 +7,9 @@
     return a;
   };
 
+  /* Lessons open without internet (see sw.js) */
+  if (window.isSecureContext && location.protocol !== "file:" && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
   /* ---------- Menu ---------- */
   const menu = $(".menu"), nav = $("#nav");
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));

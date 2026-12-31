@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "English Studies",
+  "short_name": "English Studies",
+  "description": "Learn English step by step: beginner lessons, stories, grammar, reading, listening practice and games.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#011f60",
+  "categories": ["education"],
+  "icons": [
+    {"src": "assets/img/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/img/app-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/img/app-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Beginner level", "url": "/beginner.html"},
+    {"name": "Listening Practice", "url": "/listening.html"},
+    {"name": "Games", "url": "/games.html"}
+  ]
+}

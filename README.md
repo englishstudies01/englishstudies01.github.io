@@ -17,3 +17,10 @@ A static website with no build step. Open `index.html`, or host the folder on an
 - `assets/`: videos, audio stories, images and the Poppins font (SIL Open Font License)
 
 To add a video, put `name.mp4` in `assets/video` and `poster-name.webp` in `assets/img`, then add a line in `js/data.js`.
+
+## App
+
+- `manifest.webmanifest` and `sw.js` make the site installable and keep pages available offline. Audio and video need internet. When you add a page or an image, add it to the list in `sw.js`.
+- `android/` is the Google Play app: a Trusted Web Activity that opens the live site, so new lessons appear without an app update. Raise `versionCode` before each upload.
+- `.well-known/assetlinks.json` links the app to the site. It must hold the SHA-256 of the Play app signing key.
+- Never commit the signing key or its password.
