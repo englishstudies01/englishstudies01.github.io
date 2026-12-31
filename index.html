@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Studies</title>
-<meta name="claude:search" content="Home page of English Studies, a free website for learning English. It leads to six sections: beginner level, stories, grammar, reading, listening practice and games. Navy, red and yellow, with a large illustration of London.">
+<meta name="claude:search" content="Home page of English Studies, a free website for learning English. It leads to seven sections: beginner level, stories, vocabulary, grammar, reading, listening practice and games. Navy, red and yellow, with a large illustration of London.">
 <meta name="description" content="Learn English step by step: beginner lessons, stories, grammar, reading, listening practice and games. Free.">
 <meta property="og:title" content="English Studies">
 <meta property="og:description" content="Learn English step by step: beginner lessons, stories, grammar, reading, listening practice and games. Free.">
@@ -29,6 +29,7 @@
     <nav id="nav" aria-label="Main">
       <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
+      <a href="vocabulary.html">Vocabulary</a>
       <a href="grammar.html">Grammar</a>
       <a href="reading.html">Reading</a>
       <a href="listening.html">Listening Practice</a>
@@ -47,12 +48,19 @@
   <div class="pic"><img src="assets/img/hero-london.webp" alt="Emma and Adam from our story The Wrong Suitcase, walking by the Thames near Big Ben" width="1080" height="1400"></div>
   <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#fff" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
 </section>
-<section class="band">
+<section class="band" id="today" hidden>
+  <div class="in two">
+    <div class="day"></div>
+    <div class="recall"><h2>Yesterday’s word</h2><p class="sub">Do you remember it?</p><div id="recall"></div></div>
+  </div>
+</section>
+<section class="band alt">
   <div class="in">
     <h2>What do you want to practise today?</h2>
     <ul class="six">
       <li><a href="beginner.html"><strong>Beginner level</strong><span>The alphabet, numbers and first conversations</span></a></li>
       <li><a href="stories.html"><strong>Stories</strong><span>Three short stories to read, hear and watch</span></a></li>
+      <li><a href="vocabulary.html"><strong>Vocabulary</strong><span>Ninety-six useful words in eight topics</span></a></li>
       <li><a href="grammar.html"><strong>Grammar</strong><span>Fourteen simple rules with clear examples</span></a></li>
       <li><a href="reading.html"><strong>Reading</strong><span>Short texts with questions after each one</span></a></li>
       <li><a href="listening.html"><strong>Listening Practice</strong><span>Audio stories, shadowing, videos, and listen and write</span></a></li>
@@ -112,6 +120,7 @@
     <nav aria-label="Footer">
       <a href="beginner.html">Beginner level</a>
       <a href="stories.html">Stories</a>
+      <a href="vocabulary.html">Vocabulary</a>
       <a href="grammar.html">Grammar</a>
       <a href="reading.html">Reading</a>
       <a href="listening.html">Listening Practice</a>
@@ -121,6 +130,7 @@
   </div>
 </footer>
 <script src="js/data.js"></script>
+<script src="js/words.js"></script>
 <script src="js/main.js"></script>
 <script data-goatcounter="https://englishstudies01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

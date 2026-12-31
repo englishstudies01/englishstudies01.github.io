@@ -1,0 +1,117 @@
+/* ===== Vocabulary. Edit this file to add words. =====
+   Each word is a line: [word, type, meaning, example].
+   Put * * around the word in the example. New topic: copy a whole block and give it a new id. */
+const WORDS = [
+  { id: "home", name: "Home", text: "Rooms, furniture and the things you use every day.", words: [
+    ["roof", "noun", "the top part of a building, on the outside", "The cat is sleeping on the *roof*."],
+    ["stairs", "noun", "steps that go up and down inside a building", "Be careful on the *stairs*. They are wet."],
+    ["furniture", "noun", "things like beds, tables and chairs", "We bought new *furniture* for the living room."],
+    ["curtain", "noun", "a piece of cloth that covers a window", "Please close the *curtain*. The sun is too strong."],
+    ["pillow", "noun", "a soft thing for your head in bed", "I can’t sleep without my *pillow*."],
+    ["blanket", "noun", "a warm cover for your bed", "It’s cold tonight. Take a *blanket*."],
+    ["mirror", "noun", "a glass where you can see yourself", "She looked in the *mirror* before the party."],
+    ["shelf", "noun", "a long flat board on a wall for books or other things", "Your keys are on the *shelf*."],
+    ["fridge", "noun", "a machine that keeps food cold", "Put the milk back in the *fridge*."],
+    ["neighbour", "noun", "a person who lives near you", "Our *neighbour* has a very friendly dog."],
+    ["rent", "verb", "to pay money every month to live in a place", "They *rent* a small flat in the city centre."],
+    ["tidy", "adjective", "with everything in the right place", "Her room is always *tidy*."]
+  ]},
+  { id: "food", name: "Food", text: "Words for the kitchen, the market and the restaurant.", words: [
+    ["meal", "noun", "breakfast, lunch or dinner", "Dinner is my favourite *meal* of the day."],
+    ["snack", "noun", "a small thing you eat between breakfast, lunch and dinner", "I have an apple as a *snack* at four o’clock."],
+    ["recipe", "noun", "instructions that tell you how to cook something", "Can you give me the *recipe* for this soup?"],
+    ["slice", "noun", "a thin, flat piece of bread, cake or cheese", "Would you like a *slice* of cake?"],
+    ["bill", "noun", "a paper that shows how much you must pay in a restaurant", "Excuse me, can we have the *bill*, please?"],
+    ["fresh", "adjective", "made or picked a short time ago", "The bread is *fresh* and still warm."],
+    ["spicy", "adjective", "with a hot, strong taste, like chilli", "This sauce is too *spicy* for me."],
+    ["delicious", "adjective", "very good to eat", "Thank you. The fish was *delicious*!"],
+    ["hungry", "adjective", "when your body needs food", "I didn’t eat this morning, so I’m really *hungry*."],
+    ["boil", "verb", "to cook something in very hot water", "*Boil* the eggs for ten minutes."],
+    ["taste", "verb", "to put a little food in your mouth to see if you like it", "*Taste* the soup. Does it need salt?"],
+    ["order", "verb", "to ask for food in a restaurant", "Are you ready to *order*?"]
+  ]},
+  { id: "family", name: "Family", text: "Talk about your family and the people you love.", words: [
+    ["parents", "noun", "your mother and father", "My *parents* live in a small village."],
+    ["cousin", "noun", "the child of your aunt or uncle", "My *cousin* and I are the same age."],
+    ["nephew", "noun", "the son of your brother or sister", "My *nephew* is three years old and never stops talking."],
+    ["niece", "noun", "the daughter of your brother or sister", "I bought a book for my *niece*."],
+    ["twins", "noun", "two children born to the same mother at the same time", "The *twins* look the same, but they are very different."],
+    ["husband", "noun", "the man that a person is married to", "Her *husband* is a doctor."],
+    ["wife", "noun", "the woman that a person is married to", "He met his *wife* at university."],
+    ["wedding", "noun", "the day or party when two people get married", "More than a hundred people came to the *wedding*."],
+    ["childhood", "noun", "the time when you are young", "I had a very happy *childhood*."],
+    ["single", "adjective", "not married", "My brother is *single*, and he likes it."],
+    ["grow up", "verb", "to become an adult", "What do you want to be when you *grow up*?"],
+    ["look after", "verb", "to help someone and keep them safe", "I *look after* my little sister after school."]
+  ]},
+  { id: "work", name: "Work", text: "Jobs, offices and your first interview.", words: [
+    ["salary", "noun", "the money you get for your job, usually every month", "The *salary* is good, but the days are long."],
+    ["boss", "noun", "the person who tells you what to do in your job", "My *boss* is strict but fair."],
+    ["colleague", "noun", "a person in the same company or team as you", "I usually have lunch with a *colleague*."],
+    ["meeting", "noun", "when people sit together to talk about something important", "The *meeting* starts at ten."],
+    ["interview", "noun", "when a company asks you questions before it gives you a job", "I have a job *interview* tomorrow. Wish me luck!"],
+    ["skill", "noun", "something you learn to do well", "Listening is an important *skill*."],
+    ["experience", "noun", "what you know because you did it before", "She has five years of *experience* as a nurse."],
+    ["deadline", "noun", "the last day or time to finish something", "The *deadline* is Friday, so we must hurry."],
+    ["part-time", "adjective", "for only some hours of the day or week", "He is a student with a *part-time* job."],
+    ["hire", "verb", "to give someone a job", "They want to *hire* two new teachers."],
+    ["earn", "verb", "to get money because you work", "How much do you *earn* in a month?"],
+    ["quit", "verb", "to leave your job because you want to", "He decided to *quit* and open his own shop."]
+  ]},
+  { id: "travel", name: "Travel", text: "For the airport, the hotel and a new city.", words: [
+    ["luggage", "noun", "the bags you take on a trip", "Is this all your *luggage*?"],
+    ["passport", "noun", "the small book you show to enter another country", "Don’t forget your *passport*!"],
+    ["flight", "noun", "a trip on a plane", "Our *flight* is two hours late."],
+    ["gate", "noun", "the place in an airport where you get on the plane", "Please go to *gate* twelve."],
+    ["seat", "noun", "a place to sit", "Can I have a *seat* next to the window?"],
+    ["map", "noun", "a picture that shows streets, cities or countries", "I can’t find our hotel on the *map*."],
+    ["guest", "noun", "a person who stays in a hotel or visits your home", "Every *guest* gets a free breakfast."],
+    ["abroad", "adverb", "in or to another country", "She wants to study *abroad* next year."],
+    ["crowded", "adjective", "full of people", "The beach is very *crowded* in August."],
+    ["book", "verb", "to choose and keep a room or a ticket for later", "We should *book* a room before we go."],
+    ["pack", "verb", "to put your things in a bag before a trip", "I always *pack* the night before."],
+    ["miss", "verb", "to arrive too late for a bus, train or plane", "Hurry up, or we will *miss* the train!"]
+  ]},
+  { id: "health", name: "Health", text: "Your body, the doctor and how you feel.", words: [
+    ["headache", "noun", "a pain in your head", "I have a *headache*, so I’m going to bed."],
+    ["fever", "noun", "when your body is too hot because you are ill", "The baby has a *fever*. Call the doctor."],
+    ["cough", "verb", "to push air out of your throat with a loud noise", "Cover your mouth when you *cough*."],
+    ["sneeze", "verb", "to push air out of your nose suddenly", "Cats make me *sneeze*."],
+    ["medicine", "noun", "something you take when you are ill to get better", "Take this *medicine* after dinner."],
+    ["pharmacy", "noun", "a shop where you buy things to treat an illness", "Is there a *pharmacy* near here?"],
+    ["appointment", "noun", "a fixed time to see a doctor or another person", "I have an *appointment* with the dentist at three."],
+    ["patient", "noun", "a person that a doctor helps", "The doctor sees every *patient* for fifteen minutes."],
+    ["healthy", "adjective", "strong and well, or good for your body", "Walking every day keeps you *healthy*."],
+    ["hurt", "verb", "to feel pain, or to give someone pain", "My feet *hurt* after a long walk."],
+    ["rest", "verb", "to stop and relax", "You look tired. Sit down and *rest*."],
+    ["recover", "verb", "to get better after you are ill", "You need a few days to *recover*."]
+  ]},
+  { id: "time", name: "Time", text: "Say when things happen and how often.", words: [
+    ["weekday", "noun", "any day from Monday to Friday", "I wake up at seven every *weekday*."],
+    ["midnight", "noun", "twelve o’clock at night", "The new year starts at *midnight*."],
+    ["noon", "noun", "twelve o’clock in the day", "Let’s meet at *noon* and have lunch."],
+    ["decade", "noun", "ten years", "My father worked there for a *decade*."],
+    ["century", "noun", "a hundred years", "This house is more than a *century* old."],
+    ["schedule", "noun", "a plan that shows the time of each thing you will do", "My *schedule* is full on Tuesday."],
+    ["early", "adverb", "before the usual or right time", "The bus came *early*, and I wasn’t ready."],
+    ["late", "adverb", "after the usual or right time", "Sorry, I woke up *late* this morning."],
+    ["soon", "adverb", "in a short time from now", "Dinner will be ready *soon*."],
+    ["already", "adverb", "before now", "I’ve *already* done my homework."],
+    ["rarely", "adverb", "almost never", "It *rarely* rains here in summer."],
+    ["waste", "verb", "to use time or money badly", "Don’t *waste* time on small problems."]
+  ]},
+  { id: "feelings", name: "Feelings", text: "Say more than “happy” and “sad”.", words: [
+    ["excited", "adjective", "very happy about something that will happen", "I’m so *excited* about our trip tomorrow!"],
+    ["proud", "adjective", "happy about something good that you or your family did", "Your parents are *proud* of you."],
+    ["calm", "adjective", "quiet and relaxed, not angry or afraid", "Stay *calm* and think before you answer."],
+    ["bored", "adjective", "unhappy because you have nothing interesting to do", "The children are *bored*. Let’s play a game."],
+    ["nervous", "adjective", "a little afraid before something important", "I’m always *nervous* before an exam."],
+    ["lonely", "adjective", "sad because you are not with other people", "He felt *lonely* in the new city."],
+    ["jealous", "adjective", "unhappy because you want what another person has", "She was *jealous* of her friend’s new bike."],
+    ["confused", "adjective", "not able to understand something", "I’m *confused*. Can you explain it again?"],
+    ["surprised", "adjective", "how you feel when something happens that you did not expect", "We were *surprised* to see snow in April."],
+    ["disappointed", "adjective", "sad because something was not as good as you hoped", "He was *disappointed* with his score."],
+    ["embarrassed", "adjective", "shy and uncomfortable because of a mistake in front of people", "I forgot her name and felt so *embarrassed*."],
+    ["grateful", "adjective", "wanting to say thank you", "I’m really *grateful* for your help."]
+  ]}
+];

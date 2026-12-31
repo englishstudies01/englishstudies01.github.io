@@ -7,12 +7,14 @@ A static website with no build step. Open `index.html`, or host the folder on an
 | `index.html` | Home |
 | `beginner.html` | Beginner level |
 | `stories.html` | Stories |
+| `vocabulary.html` | Vocabulary: eight topics and a word test |
 | `grammar.html` | Grammar |
 | `reading.html` | Reading |
 | `listening.html` | Listening Practice |
 | `games.html` | Games |
 
 - `js/data.js`: videos, quiz questions, sentences and game words. Edit this file to add content.
+- `js/words.js`: vocabulary words. The word of the day on the home page comes from this list.
 - `css/style.css`: the design. Brand colours are at the top.
 - `assets/`: videos, audio stories, images and the Poppins font (SIL Open Font License)
 

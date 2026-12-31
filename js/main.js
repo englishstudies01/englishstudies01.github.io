@@ -145,12 +145,12 @@
   }
 
   /* ---------- Quizzes ---------- */
-  for (const el of $$("[data-quiz]")) {
-    const list = QUIZZES[el.dataset.quiz];
-    let n = 0, score = 0;
+  /* make() gives the list of questions. The answer is a function that starts again with a new list. */
+  const quiz = (el, make) => {
+    let list = make(), n = 0, score = 0;
     const ask = focus => {
       const q = list[n];
-      el.innerHTML = `<p class="count">Question ${n + 1} of ${list.length}</p><p class="ask" tabindex="-1">${q.q}</p>
+      el.innerHTML = `${list.length > 1 ? `<p class="count">Question ${n + 1} of ${list.length}</p>` : ""}<p class="ask" tabindex="-1">${q.q}</p>
         <div class="opts">${q.o.map((t, i) => `<button class="opt" data-i="${i}"><i>${"ABCD"[i]}</i>${t}</button>`).join("")}</div>
         <div class="fb" aria-live="polite"></div>`;
       if (focus) $(".ask", el).focus({ preventScroll: true });
@@ -162,18 +162,68 @@
         if (ok) score++;
         $$(".opt", el).forEach((o, i) => { o.disabled = true; if (i === q.right) o.classList.add("yes"); });
         if (!ok) opt.classList.add("no");
-        $(".fb", el).innerHTML = `<strong>${ok ? "Correct!" : "Not quite."}</strong>${q.why}<br>
-          <button class="btn navy" data-next>${n + 1 < list.length ? "Next question" : "See my score"}</button>`;
-        $("[data-next]", el).focus({ preventScroll: true });
+        $(".fb", el).innerHTML = `<strong>${ok ? "Correct!" : "Not quite."}</strong>${q.why}${list.length > 1 ? `<br>
+          <button class="btn navy" data-next>${n + 1 < list.length ? "Next question" : "See my score"}</button>` : ""}`;
+        $("[data-next]", el)?.focus({ preventScroll: true });
       } else if (e.target.closest("[data-next]")) {
         if (++n < list.length) return ask(true);
         el.innerHTML = `<p class="ask" tabindex="-1">Your score: ${score} out of ${list.length}</p>
           <p>${score === list.length ? "Perfect. Now say the correct answers out loud." : "A mistake is not the end. It is a step. Try again and beat your score."}</p>
           <div class="row"><button class="btn navy" data-again>Try again</button></div>`;
         $(".ask", el).focus({ preventScroll: true });
-      } else if (e.target.closest("[data-again]")) { n = score = 0; ask(true); }
+      } else if (e.target.closest("[data-again]")) { list = make(); n = score = 0; ask(true); }
     });
     ask();
+    return () => { list = make(); n = score = 0; ask(); };
+  };
+  for (const el of $$("[data-quiz]")) quiz(el, () => QUIZZES[el.dataset.quiz]);
+
+  /* ---------- Vocabulary ---------- */
+  const bold = t => t.replace(/\*(.+?)\*/g, "<b>$1</b>"), bare = t => t.replaceAll("*", "");
+  const hear = w => canSpeak ? `<button class="hear" data-say="${w[0]}. ${bare(w[3])}" aria-label="Listen to ${w[0]}"></button>` : "";
+  /* Which word has this meaning? The two wrong answers come from the same topic. */
+  const meaning = (w, topic) => {
+    const o = mix([w, ...mix(topic.words.filter(x => x !== w)).slice(0, 2)]);
+    return { q: `Which word means “${w[2]}”?`, o: o.map(x => x[0]), right: o.indexOf(w), why: bold(w[3]) };
+  };
+  const vocab = $("#vocab");
+  if (vocab) {
+    const chips = $(".chips", vocab), pick = () => WORDS.find(t => "#" + t.id === location.hash) || WORDS[0];
+    let topic = pick();
+    chips.innerHTML = WORDS.map(t => `<button data-t="${t.id}">${t.name}</button>`).join("");
+    const draw = () => {
+      if (canSpeak) speechSynthesis.cancel();
+      for (const c of chips.children) c.setAttribute("aria-pressed", c.dataset.t === topic.id);
+      $(".topic", vocab).textContent = topic.name;
+      $(".sub", vocab).textContent = topic.text;
+      $(".words", vocab).innerHTML = topic.words.map(w => `
+        <li><div class="w"><div><strong>${w[0]}</strong><small>${w[1]}</small></div>${hear(w)}</div><p>${w[2]}</p><em>${bold(w[3])}</em></li>`).join("");
+    };
+    draw();
+    const again = quiz($("#wordquiz"), () => mix(topic.words).slice(0, 6).map(w => meaning(w, topic)));
+    const change = t => { if (t !== topic) { topic = t; draw(); again(); } };
+    chips.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      history.replaceState(null, "", "#" + b.dataset.t);
+      change(pick());
+    });
+    addEventListener("hashchange", () => change(pick()));
+  }
+
+  /* ---------- Word of the day: the same word for everyone, a new one at midnight ---------- */
+  const today = $("#today");
+  if (today) {
+    const now = new Date(), day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
+    const of = d => { const t = WORDS[d % WORDS.length]; return [t.words[Math.floor(d / WORDS.length) % t.words.length], t]; };
+    const [w, t] = of(day);
+    $(".day", today).innerHTML = `<h2>Word of the day</h2>
+      <p class="sub">${now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+      <div class="w"><div><strong>${w[0]}</strong><small>${w[1]}</small></div>${hear(w)}</div>
+      <p class="means">${w[2]}</p><p class="eg">${bold(w[3])}</p>
+      <a class="more" href="vocabulary.html#${t.id}">More words about ${t.name.toLowerCase()}</a>`;
+    quiz($("#recall"), () => [meaning(...of(day - 1))]);
+    today.hidden = false;
   }
 
   /* ---------- Shadowing ---------- */
