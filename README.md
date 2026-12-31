@@ -24,6 +24,7 @@ To add a video, put `name.mp4` in `assets/video` and `poster-name.webp` in `asse
 ## App
 
 - `manifest.webmanifest` and `sw.js` make the site installable and keep pages available offline. Audio and video need internet. When you add a page or an image, add it to the list in `sw.js`.
+- `sitemap.xml` lists the pages for search engines. When you add a page, add it there too.
 - `android/` is the Google Play app: a Trusted Web Activity that opens the live site, so new lessons appear without an app update. Raise `versionCode` before each upload.
 - `.well-known/assetlinks.json` links the app to the site. It must hold the SHA-256 of the Play app signing key.
 - Never commit the signing key or its password.
