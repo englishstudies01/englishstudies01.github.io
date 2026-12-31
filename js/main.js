@@ -379,4 +379,50 @@
   };
   order($("#scramble"), SCRAMBLE, x => [...x[0]], "", x => x[1]);
   order($("#builder"), BUILDER, x => x.split(" "), " ", () => "Make a correct sentence.");
+
+  /* ---------- Level test ---------- */
+  const seen = v => { try { return v ? localStorage.setItem("level", v) : localStorage.getItem("level"); } catch { return "off"; } };
+  /* The welcome box opens once, on the first visit to the home page */
+  const welcome = $("#welcome");
+  if (welcome?.showModal && !seen() && !location.hash) {
+    welcome.addEventListener("close", () => seen("skip"));
+    welcome.addEventListener("click", e => { if (e.target === welcome || e.target.closest("button")) welcome.close(); else if (e.target.closest("a")) seen("skip"); });
+    welcome.showModal();
+  }
+  const test = $("#test");
+  if (test) {
+    let at, n, right, set, log;
+    const ask = focus => {
+      const q = set[n], o = [...mix(q.slice(1)), "I don’t know"], done = at * 4 + n;
+      test.innerHTML = `<p class="count">Question ${done + 1}</p><div class="meter" aria-hidden="true"><i style="width:${done / LEVELS.length / 4 * 100}%"></i></div>
+        <p class="ask" tabindex="-1">${q[0].replace("___", '<span class="gap"><span>blank</span></span>')}</p>
+        <div class="opts">${o.map((t, i) => `<button class="opt" data-a="${t}"><i>${"ABCD"[i]}</i>${t}</button>`).join("")}</div>`;
+      if (focus) $(".ask", test).focus({ preventScroll: true });
+    };
+    const level = () => { set = mix(LEVELS[at].ask); n = right = 0; };
+    const start = focus => { at = 0; log = []; level(); ask(focus); };
+    const finish = () => {
+      const l = LEVELS[at], bad = log.filter(x => x[1] !== x[0][1]);
+      seen(l.id);
+      test.innerHTML = `<p class="count">Your level is about</p><p class="ask got" tabindex="-1"><b>${l.id}</b> ${l.name}</p><p>${l.text}</p>
+        <ol class="steps" aria-label="All levels">${LEVELS.map(x => `<li${x === l ? ' class="on" aria-current="true"' : ""}>${x.id}</li>`).join("")}</ol>
+        <div class="go">${l.go.map(([h, t], i) => `<a class="btn${i ? " line" : ""}" href="${h}">${t}</a>`).join("")}</div>
+        ${bad.length ? `<details><summary>See my mistakes (${bad.length})</summary><ul>${bad.map(([q]) => `<li>${q[0].includes("___") ? q[0].replace("___", `<b>${q[1]}</b>`) : `${q[0]} <b>${q[1]}</b>`}</li>`).join("")}</ul></details>` : ""}
+        <p class="note">This is a quick guide, not an official test. <button data-again>Take it again</button></p>`;
+      $(".got", test).focus({ preventScroll: true });
+      test.scrollIntoView({ block: "center" });
+    };
+    test.addEventListener("click", e => {
+      if (e.target.closest("[data-again]")) return start(true);
+      const b = e.target.closest(".opt");
+      if (!b) return;
+      log.push([set[n], b.dataset.a]);
+      if (b.dataset.a === set[n][1]) right++;
+      if (++n < 4) return ask(true);
+      /* Three right answers out of four open the next level */
+      if (right < 3 || at === LEVELS.length - 1) return finish();
+      at++; level(); ask(true);
+    });
+    start();
+  }
 }

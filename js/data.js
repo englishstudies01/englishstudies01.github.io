@@ -175,3 +175,25 @@ const BUILDER = [
   "Can you help me please",
   "My brother works in a bank"
 ];
+
+/* Level test: four questions for each level. The first answer is the right one; the page mixes them. */
+const LEVELS = [
+  { id: "A1", name: "Beginner", text: "You are at the start. Learn the first words and simple sentences, a little every day.",
+    go: [["beginner.html", "Start the beginner level"], ["grammar.html", "Learn the first grammar rules"], ["vocabulary.html", "Learn useful words"]],
+    ask: [["___ are you from?", "Where", "What", "Who"], ["She ___ a teacher.", "is", "are", "am"], ["I ___ coffee every morning.", "drink", "drinks", "drinking"], ["There are three ___ on the table.", "books", "book", "a book"]] },
+  { id: "A2", name: "Elementary", text: "You know the basics. Short stories and new words will help you grow.",
+    go: [["stories.html", "Read a short story"], ["vocabulary.html", "Learn useful words"], ["grammar.html", "Practise your grammar"]],
+    ask: [["Yesterday we ___ to the beach.", "went", "go", "gone"], ["This bag is ___ than that one.", "cheaper", "more cheap", "cheapest"], ["I ___ dinner now. Can I call you later?", "am cooking", "cook", "cooked"], ["How ___ money do you have?", "much", "many", "some"]] },
+  { id: "B1", name: "Intermediate", text: "You can understand and speak about everyday things. Listen more and speak out loud.",
+    go: [["listening.html", "Listen and repeat"], ["stories.html", "Read the stories and answer"], ["grammar.html", "Check your grammar"]],
+    ask: [["I have lived here ___ 2020.", "since", "for", "from"], ["If it ___ tomorrow, we will stay at home.", "rains", "will rain", "rained"], ["This book ___ in 2019 by a young writer.", "was written", "wrote", "has written"], ["She has ___ finished her homework, so she can go out now.", "already", "yet", "still"]] },
+  { id: "B2", name: "Upper intermediate", text: "Your English is strong. Work on speaking easily and on more natural expressions.",
+    go: [["listening.html", "Practise with shadowing"], ["games.html", "Play the word games"], ["reading.html", "Read a text out loud"]],
+    ask: [["I’m not used to ___ up so early.", "getting", "get", "got"], ["The meeting was put ___ until Friday.", "off", "up", "out"], ["He denied ___ the money.", "taking", "to take", "take"], ["If I ___ about the party, I would have come.", "had known", "would know", "have known"]] },
+  { id: "C1", name: "Advanced", text: "You speak and understand English very well. Our lessons are easy for you, so use them to practise your voice.",
+    go: [["listening.html", "Practise with shadowing"], ["games.html", "Play the word games"]],
+    ask: [["Hardly ___ the house when it started to rain.", "had I left", "I had left", "I left"], ["It’s high time you ___ looking for a job.", "started", "will start", "are starting"], ["Which word means “to make a pain or a problem less serious”?", "alleviate", "aggravate", "allocate"], ["The police looked everywhere. They left no ___ unturned.", "stone", "page", "door"]] },
+  { id: "C2", name: "Proficient", text: "Excellent! You know rare words and difficult grammar. Our lessons are easy for you, so use them to practise your voice.",
+    go: [["listening.html", "Practise with shadowing"], ["games.html", "Play the word games"]],
+    ask: [["Had it not been ___ your help, I would have failed.", "for", "of", "with"], ["Which word means “using very few words”?", "laconic", "verbose", "candid"], ["Little ___ that the decision would change his life.", "did he know", "he knew", "he did know"], ["Her excuse was flimsy. In other words, it was ___.", "hard to believe", "very detailed", "very funny"]] }
+];
