@@ -307,8 +307,11 @@
     draw();
   }
 
-  /* ---------- Games: bubbles rise and pop after a right answer ---------- */
+  /* ---------- Games: clapping and popping bubbles after a right answer ---------- */
+  const clap = $(".game") && new Audio("assets/audio/clap.mp3");
   const cheer = () => {
+    clap.currentTime = 0;
+    clap.play().catch(() => {}); /* no sound without internet */
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     $(".bubbles")?.remove();
     const box = document.createElement("div"), some = (a, b) => a + Math.random() * (b - a);
