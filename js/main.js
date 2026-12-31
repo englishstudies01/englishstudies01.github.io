@@ -312,7 +312,6 @@
   const cheer = () => {
     clap.currentTime = 0;
     clap.play().catch(() => {}); /* no sound without internet */
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     $(".bubbles")?.remove();
     const box = document.createElement("div"), some = (a, b) => a + Math.random() * (b - a);
     box.className = "bubbles"; box.setAttribute("aria-hidden", "true");

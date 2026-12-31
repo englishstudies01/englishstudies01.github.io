@@ -1,5 +1,6 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
-const CACHE = "english-studies-6";
+/* After a change to css or js, raise this number and the ?v= number in the pages. */
+const CACHE = "english-studies-7";
 const FILES = [
   "./",
   "about.html",
@@ -59,7 +60,7 @@ addEventListener("fetch", e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const fresh = await fetch(request);
+      const fresh = await fetch(request, { cache: "no-cache" }); /* asks the site if there is a newer file */
       if (fresh.status === 200) e.waitUntil(cache.put(url.origin + url.pathname, fresh.clone()));
       return fresh;
     } catch (err) {
