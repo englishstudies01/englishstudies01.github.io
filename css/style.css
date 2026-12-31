@@ -347,10 +347,12 @@ footer p{font-size:15px}
 .go{display:grid;gap:10px}.go .line{color:var(--navy)}.go .line:hover{background:#fff}
 #test details{margin-top:18px}#test summary{padding:10px 0;font-weight:600;cursor:pointer}#test details ul{margin:0;padding-left:20px;display:grid;gap:8px}
 .note{margin-top:14px;font-size:15px}.note button{padding:10px 0;border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-#welcome{width:min(92vw,460px);background:#fff;color:var(--ink);overflow:auto}
-#welcome .hi{height:150px;background:var(--yellow);overflow:hidden;text-align:center}#welcome .hi img{height:205px;width:auto;margin:14px auto 0}
-#welcome .say{padding:24px 24px 14px}#welcome h2{font-size:27px;line-height:1.2;color:var(--navy)}#welcome p{margin-top:8px}
-#welcome .go{margin-top:20px}#welcome button{width:100%;margin-top:6px;background:none;text-decoration:underline;text-underline-offset:5px}
+/* The test in front of the site */
+#gate{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:var(--yellow);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#gate .top-line{display:flex;align-items:center;gap:10px;padding:10px var(--side);background:#fff;color:var(--navy);font-weight:700;font-size:20px}#gate .top-line b{color:var(--red)}
+#gate .quiz{max-width:680px;margin-inline:auto;padding:28px 20px 48px;background:none}
+#gate h1{font-size:clamp(27px,5vw,40px);line-height:1.15;color:var(--navy)}#gate .why{margin:6px 0 20px}#gate:has(.got) :is(h1,.why){display:none}
+html:has(#gate[open]){overflow:hidden}
 .got:focus,#test .ask:focus{outline:0;box-shadow:none}
 .lvl{padding-top:32px}#test:has(.got)+.skipit{display:none}
 @media(max-width:760px){.lvl .art{display:none}.lvl{padding-top:8px}}

@@ -16,12 +16,30 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<!-- The level test opens before the site, once on each phone or computer. js/main.js closes it. -->
+<dialog id="gate" aria-labelledby="gtitle">
+  <div class="top-line"><img src="assets/img/emblem.webp" alt="" width="50" height="50"><span>English <b>Studies</b></span></div>
+  <div class="quiz">
+    <h1 id="gtitle">What is your English level?</h1>
+    <p class="why">Take this short test to open the site.</p>
+    <div id="test"></div>
+  </div>
+</dialog>
+<script>{
+  const gate = document.getElementById("gate"); let level = "";
+  try { level = localStorage.getItem("level"); } catch { level = "off"; }
+  if (gate.showModal && (!level || level === "skip")) {
+    gate.addEventListener("cancel", e => e.preventDefault());
+    gate.showModal();
+    addEventListener("load", () => { if (!gate.querySelector(".opt")) gate.close(); }); /* never locks when the test cannot load */
+  } else gate.remove();
+}</script>
 <a class="skip" href="#main">Skip to content</a>
-<script src="js/newyear.js?v=8"></script>
+<script src="js/newyear.js?v=9"></script>
 <header class="top">
   <div class="in">
     <a class="brand" href="index.html"><img src="assets/img/emblem.webp" alt="" width="50" height="50"><span>English <b>Studies</b></span></a>
@@ -44,7 +62,7 @@
   <div class="txt">
     <h1>Learn English, a little every day</h1>
     <p class="lead">Lessons, stories, listening and games in easy English. Everything here is free.</p>
-    <div class="row"><a class="btn" href="beginner.html">Start as a beginner</a><a class="btn line" href="level.html">Test my level</a></div>
+    <div class="row"><a class="btn" href="beginner.html">Start as a beginner</a></div>
   </div>
   <div class="pic"><img src="assets/img/hero-london.webp" alt="Emma and Adam from our story The Wrong Suitcase, walking by the Thames near Big Ben" width="1080" height="1400"></div>
   <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#fff" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
@@ -82,15 +100,6 @@
     <ul class="vids" id="vids" data-max="4"></ul>
   </div>
 </section>
-<dialog id="welcome" aria-labelledby="wtitle">
-  <div class="hi"><img src="assets/img/mascot-point.png" alt="" width="237" height="399"></div>
-  <div class="say">
-    <h2 id="wtitle">Welcome! What is your English level?</h2>
-    <p>Answer a few questions and we will show you where to start.</p>
-    <div class="go"><a class="btn" href="level.html">Test my level</a><a class="btn line" href="beginner.html">I am a beginner</a></div>
-    <button>Skip</button>
-  </div>
-</dialog>
 <dialog id="player" aria-labelledby="ptitle">
   <div class="bar"><h2 id="ptitle">Video</h2><button>Close</button></div>
   <video controls playsinline preload="none"></video>
@@ -141,9 +150,9 @@
     <p>© 2026 English Studies · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a></p>
   </div>
 </footer>
-<script src="js/data.js?v=8"></script>
-<script src="js/words.js?v=8"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/data.js?v=9"></script>
+<script src="js/words.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
 <script data-goatcounter="https://englishstudies01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
