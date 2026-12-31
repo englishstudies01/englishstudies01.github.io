@@ -1,6 +1,6 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
 /* After a change to css or js, raise this number and the ?v= number in the pages. */
-const CACHE = "english-studies-9";
+const CACHE = "english-studies-10";
 const FILES = [
   "./",
   "about.html",

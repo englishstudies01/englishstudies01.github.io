@@ -396,7 +396,7 @@
   order($("#builder"), BUILDER, x => x.split(" "), " ", () => "Make a correct sentence.");
 
   /* ---------- Level test ---------- */
-  const test = $("#test"), gate = $("#gate");
+  const test = $("#test");
   if (test) {
     let at, n, right, set, log;
     const ask = focus => {
@@ -410,17 +410,15 @@
     const start = focus => { at = 0; log = []; level(); ask(focus); };
     const finish = () => {
       const l = LEVELS[at], bad = log.filter(x => x[1] !== x[0][1]);
-      try { localStorage.setItem("level", l.id); } catch {}
       test.innerHTML = `<p class="count">Your level is about</p><p class="ask got" tabindex="-1"><b>${l.id}</b> ${l.name}</p><p>${l.text}</p>
         <ol class="steps" aria-label="All levels">${LEVELS.map(x => `<li${x === l ? ' class="on" aria-current="true"' : ""}>${x.id}</li>`).join("")}</ol>
-        <div class="go">${gate ? '<button class="btn" data-open>Open the site</button>' : ""}${l.go.map(([h, t], i) => `<a class="btn${i || gate ? " line" : ""}" href="${h}">${t}</a>`).join("")}</div>
+        <div class="go">${l.go.map(([h, t], i) => `<a class="btn${i ? " line" : ""}" href="${h}">${t}</a>`).join("")}</div>
         ${bad.length ? `<details><summary>See my mistakes (${bad.length})</summary><ul>${bad.map(([q]) => `<li>${q[0].includes("___") ? q[0].replace("___", `<b>${q[1]}</b>`) : `${q[0]} <b>${q[1]}</b>`}</li>`).join("")}</ul></details>` : ""}
         <p class="note">This is a quick guide, not an official test. <button data-again>Take it again</button></p>`;
       $(".got", test).focus({ preventScroll: true });
-      if (gate) gate.scrollTop = 0; else test.scrollIntoView({ block: "center" });
+      test.scrollIntoView({ block: "center" });
     };
     test.addEventListener("click", e => {
-      if (e.target.closest("[data-open]")) { gate.close(); gate.remove(); return; }
       if (e.target.closest("[data-again]")) return start(true);
       const b = e.target.closest(".opt");
       if (!b) return;
