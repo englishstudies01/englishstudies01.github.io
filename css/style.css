@@ -298,6 +298,15 @@ input{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 14px;
 .piece:hover:not(:disabled){background:var(--yellow)}.piece:disabled{color:var(--navy);cursor:default}
 .dark{background:var(--navy);color:#fff}
 .dark .win .slot,.dark .game.win .slot{border-color:#6edc8c}.dark .lose .slot,.dark .game.lose .slot{border-color:#ff8d98}
+/* Bubbles after a right answer: each one rises, then bursts into drops */
+.bubbles{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
+.bubbles i{position:absolute;width:1em;height:1em;margin:-.5em;animation:rise 1.5s ease-out both}
+.bubbles i::before,.bubbles i::after{content:"";position:absolute;border-radius:50%;animation:1.5s both;animation-delay:inherit}
+.bubbles i::before{inset:0;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#fff9 10% 17%,#fff0 30%),currentColor;border:2px solid #fff;animation-name:burst}
+.bubbles i::after{inset:42%;background:currentColor;box-shadow:0 -.6em,.42em -.42em,.6em 0,.42em .42em,0 .6em,-.42em .42em,-.6em 0,-.42em -.42em;animation-name:drops}
+@keyframes rise{from{transform:translateY(45vh)}65%,to{transform:none}}
+@keyframes burst{from{transform:scale(.3);opacity:0}15%{opacity:.92}65%{transform:none;opacity:.92}74%,to{transform:scale(1.45);opacity:0}}
+@keyframes drops{from,66%{transform:scale(.4);opacity:0}70%{opacity:1}to{transform:scale(1.7);opacity:0}}
 
 /* Follow and footer */
 .follow{background:var(--paper);padding-bottom:0}

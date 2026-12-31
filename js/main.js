@@ -307,6 +307,18 @@
     draw();
   }
 
+  /* ---------- Games: bubbles rise and pop after a right answer ---------- */
+  const cheer = () => {
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    $(".bubbles")?.remove();
+    const box = document.createElement("div"), some = (a, b) => a + Math.random() * (b - a);
+    box.className = "bubbles"; box.setAttribute("aria-hidden", "true");
+    box.innerHTML = Array.from({ length: 24 }, (_, n) =>
+      `<i style="left:${(n * 7 % 24 + some(.1, .9)) / 24 * 100}%;top:${some(12, 78)}%;font-size:${some(30, 74)}px;animation-delay:${some(0, 1.1)}s;color:${["#c7061c", "#ffc83b", "#2f6fe0", "#19a65a"][n % 4]}"></i>`).join("");
+    document.body.append(box);
+    setTimeout(() => box.remove(), 2800);
+  };
+
   /* ---------- Game: match the pairs ---------- */
   const pairs = $("#pairs");
   if (pairs) {
@@ -334,6 +346,7 @@
       if (x.dataset.w === y.dataset.w) {
         x.classList.add("done"); y.classList.add("done"); left--;
         if (canSpeak) say(x.dataset.w, .85);
+        if (!left) cheer();
         info.textContent = left ? `Yes, “${x.dataset.w}”! ${left} to find.` : `Well done! You found all the pairs in ${moves} moves.`;
       } else {
         wait = true; info.textContent = "Not a pair. Try again.";
@@ -356,7 +369,7 @@
       const ok = got === want;
       el.classList.add(ok ? "win" : "lose");
       info.textContent = ok ? "Correct!" : "Not yet. Tap a piece to send it back.";
-      if (ok) { for (const b of slot.children) b.disabled = true; if (canSpeak) say(want, .85); }
+      if (ok) { cheer(); for (const b of slot.children) b.disabled = true; if (canSpeak) say(want, .85); }
     };
     const show = () => {
       const parts = split(set[i]);
