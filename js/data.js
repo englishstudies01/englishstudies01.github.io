@@ -85,6 +85,31 @@ const QUIZZES = {
     { q: "What happens at the airport?", o: ["The planes are empty.", "Many flights are late or cancelled."], right: 1, why: "Cancelled means it will not happen." },
     { q: "What is nice about the evening?", o: ["People talk more and eat together.", "Everyone watches videos."], right: 0, why: "Families eat together and children play outside." }
   ],
+  lastbus: [
+    { q: "Why did Sara miss the bus?", o: ["She finished work late.", "She lost her ticket.", "She went to the wrong stop."], right: 0, why: "She finished work late, and the bus was gone." },
+    { q: "How much did Sara pay for the taxi?", o: ["Two pounds", "Ten pounds", "Nothing"], right: 2, why: "The driver said, “Tonight, it’s free.”" },
+    { q: "Why did the driver help her?", o: ["She was his neighbour.", "He knew how it feels to be alone.", "He needed money."], right: 1, why: "He was alone on the same night last year." }
+  ],
+  cake: [
+    { q: "Which table did the cook say?", o: ["Table two", "Table five", "Table eight"], right: 1, why: "The cook said, “Take this birthday cake to table five.”" },
+    { q: "Why were the old woman’s eyes wet?", o: ["She didn’t like cake.", "Her tea was too hot.", "It was her birthday, and she was alone."], right: 2, why: "She was eighty that day, and she didn’t tell anyone." },
+    { q: "What did the little girl do?", o: ["She shared her cake.", "She started to cry.", "She went home."], right: 0, why: "She asked, “Do you want to share?”" }
+  ],
+  key: [
+    { q: "When did Ben lose his key?", o: ["On Saturday", "On Sunday", "On Monday"], right: 1, why: "He moved on Saturday and went out to buy milk on Sunday." },
+    { q: "What did the student give him?", o: ["A chair", "Some soup", "A cup of tea"], right: 2, why: "The student from the third floor gave him a cup of tea." },
+    { q: "Where was the key?", o: ["In his coat pocket", "On the stairs", "In the shop"], right: 0, why: "He found it that evening, when he took off his coat." }
+  ],
+  piano: [
+    { q: "Why was Mr Hill angry at first?", o: ["He heard the same mistake every night.", "The girl broke his piano.", "He couldn’t go to the concert."], right: 0, why: "It was always the same song with the same mistake." },
+    { q: "What was Mr Hill’s old job?", o: ["He was a singer.", "He was a piano teacher.", "He was a doctor."], right: 1, why: "He says, “I was a piano teacher for thirty years.”" },
+    { q: "Why did the girl knock at the end?", o: ["She wanted to say goodbye.", "She lost her piano.", "She wanted to learn a new song."], right: 2, why: "She asked, “Can you teach me a new song?”" }
+  ],
+  grandad: [
+    { q: "What was in Grandad’s first photo?", o: ["The floor", "His thumb", "His soup"], right: 1, why: "On Monday, he sent a photo of his thumb." },
+    { q: "Why did so many people come?", o: ["He sent the message to everyone.", "Maya invited her friends.", "It was his birthday."], right: 0, why: "He pressed the button that says All." },
+    { q: "What did they eat?", o: ["Only soup", "Nothing", "Pizza too"], right: 2, why: "There wasn’t enough soup, so they ordered pizza." }
+  ],
   readday: [
     { q: "Why did the writer keep delaying English?", o: ["It was too expensive.", "They thought it needed a lot of time."], right: 1, why: "“I always thought learning English needed a lot of time.”" },
     { q: "How much did the writer read at first?", o: ["Just a few lines", "A whole book"], right: 0, why: "It was quick and easy, so it became a habit." },
