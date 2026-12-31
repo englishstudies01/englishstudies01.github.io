@@ -15,6 +15,7 @@
   const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   const say = (text, rate, done = () => {}) => {
     speechSynthesis.cancel();
+    hush();
     const u = new SpeechSynthesisUtterance(text), voices = speechSynthesis.getVoices();
     u.voice = voices.find(v => /en[-_]GB/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)) || null;
     u.lang = "en-GB"; u.rate = rate;
@@ -86,6 +87,7 @@
       if (!b) return;
       const v = VIDEOS.find(x => x.id === b.dataset.id);
       if (canSpeak) speechSynthesis.cancel();
+      hush();
       $("h2", box).textContent = v.title;
       film.poster = `assets/img/poster-${v.id}.webp`;
       film.src = `assets/video/${v.id}.mp4`;
@@ -95,6 +97,48 @@
     $("button", box).addEventListener("click", () => box.close());
     box.addEventListener("click", e => { if (e.target === box) box.close(); });
     box.addEventListener("close", () => { film.pause(); film.removeAttribute("src"); film.load(); });
+  }
+
+  /* ---------- Audio stories ---------- */
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const sounds = $$(".track audio");
+  const hush = keep => { for (const a of sounds) if (a !== keep) a.pause(); };
+  for (const t of $$(".track")) {
+    const a = $("audio", t), play = $(".play", t), bar = $("input", t), slow = $("[data-slow]", t), name = $("h3", t).textContent;
+    const secs = Number(t.dataset.secs);
+    let at = 0; /* the place to start from before the file has loaded */
+    const draw = s => {
+      bar.value = s; bar.style.setProperty("--p", `${s / secs * 100}%`);
+      bar.setAttribute("aria-valuetext", `${clock(s)} of ${clock(secs)}`);
+      $(".clock", t).textContent = `${clock(s)} / ${clock(secs)}`;
+    };
+    const go = s => {
+      s = Math.min(Math.max(s, 0), secs);
+      if (a.readyState) a.currentTime = s; else at = s;
+      draw(s);
+    };
+    a.controls = false; $(".deck", t).hidden = false; draw(0);
+    a.addEventListener("loadedmetadata", () => { if (at) a.currentTime = at; at = 0; });
+    a.addEventListener("timeupdate", () => { if (!at) draw(Math.min(a.currentTime, secs)); });
+    a.addEventListener("play", () => {
+      if (canSpeak) speechSynthesis.cancel();
+      hush(a); t.classList.add("on"); play.setAttribute("aria-label", `Pause ${name}`);
+    });
+    a.addEventListener("pause", () => { t.classList.remove("on"); play.setAttribute("aria-label", `Play ${name}`); });
+    a.addEventListener("ended", () => go(0));
+    a.addEventListener("error", () => { $(".clock", t).textContent = "The sound did not load. Check your internet and try again."; });
+    play.addEventListener("click", () => {
+      if (!a.paused) return a.pause();
+      if (a.error) a.load();
+      a.play().catch(() => {});
+    });
+    bar.addEventListener("input", () => go(Number(bar.value)));
+    $("[data-back]", t).addEventListener("click", () => go(Number(bar.value) - 10));
+    slow.addEventListener("click", () => {
+      const on = slow.getAttribute("aria-pressed") !== "true";
+      slow.setAttribute("aria-pressed", on);
+      a.defaultPlaybackRate = a.playbackRate = on ? .75 : 1;
+    });
   }
 
   /* ---------- Quizzes ---------- */

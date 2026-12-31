@@ -8,7 +8,7 @@ const VIDEOS = [
   { id: "shadow",   type: "Speaking", title: "Shadowing practice",            time: "1:43", text: "Listen, then repeat eight useful sentences." },
   { id: "offline",  type: "Stories",  title: "One day without the internet",  time: "1:14", text: "A short story with three new words." },
   { id: "time",     type: "Podcast",  title: "Don’t lose time",               time: "2:01", text: "Start today, not tomorrow." },
-  { id: "mistake",  type: "Stories",  title: "The Boy Who Said It Wrong",     time: "0:40", text: "Listen and read along with Yassine’s story." },
+  { id: "mistake",  type: "Stories",  title: "The Boy Who Said It Wrong",     time: "0:40", text: "Read Yassine’s story on the screen, with music." },
   { id: "agree",    type: "Quiz",     title: "“I am agree” or “I agree”?",    time: "0:12", text: "One very common mistake." }
 ];
 
@@ -35,6 +35,31 @@ const QUIZZES = {
     { q: "Which one is correct?", o: ["This hotel is more cheaper.", "This hotel is cheaper."], right: 1, why: "Cheap is a short word: cheaper, without “more”." },
     { q: "Which one is correct?", o: ["This phone is mine.", "This phone is my."], right: 0, why: "“Mine” stands alone. “My” needs a thing: my phone." },
     { q: "Which one is correct?", o: ["She is in home.", "She is at home."], right: 1, why: "We say “at home”." }
+  ],
+  a_routine: [
+    { q: "What does Adam do first after he wakes up?", o: ["He washes his face.", "He checks his phone.", "He has breakfast."], right: 1, why: "He says, “I check my phone first!”" },
+    { q: "How does he go to school?", o: ["By bus", "By car", "On foot"], right: 0, why: "He leaves home at eight and takes the bus." },
+    { q: "When does he go to bed?", o: ["Around nine", "Around ten", "Around eleven"], right: 2, why: "He goes to bed around eleven. Well, he tries to!" }
+  ],
+  a_offline: [
+    { q: "Why does everyone need cash?", o: ["Many cards do not work.", "The bank is closed."], right: 0, why: "At the bank, many cards do not work." },
+    { q: "What happens in the evening?", o: ["Everyone goes to sleep.", "Families eat together.", "People go to the airport."], right: 1, why: "People talk more, families eat together and children play outside." },
+    { q: "How long did Facebook, Instagram and WhatsApp stop in October 2021?", o: ["About six minutes", "About six hours", "About six days"], right: 1, why: "They stopped for about six hours." }
+  ],
+  a_speak: [
+    { q: "Why is speaking hard when you understand well?", o: ["Listening and speaking are different skills.", "English has too many words."], right: 0, why: "You practise listening every day, but you don’t speak often." },
+    { q: "What is the second tip?", o: ["Read a book.", "Copy what you hear.", "Learn grammar first."], right: 1, why: "Listen to a short sentence, pause, and repeat it." },
+    { q: "How long is the challenge today?", o: ["One minute", "Ten minutes", "One hour"], right: 0, why: "Record yourself talking about your day for one minute." }
+  ],
+  a_afraid: [
+    { q: "Why does the speaker talk about a baby?", o: ["The baby falls, but tries again.", "The baby speaks English."], right: 0, why: "The baby gets up and tries one more time. That is how we learn." },
+    { q: "What should you do when you make a mistake?", o: ["Forget it.", "Write it down.", "Stop speaking."], right: 1, why: "Write it down, learn the correct form and use it in a new sentence." },
+    { q: "What should you say to yourself?", o: ["“I am so bad at English.”", "“I am still learning.”"], right: 1, why: "Be kind to yourself." }
+  ],
+  a_time: [
+    { q: "What can you never get back?", o: ["Money", "A game", "Time"], right: 2, why: "You can make more money, but you can never get lost time back." },
+    { q: "How many new words should you learn?", o: ["Five", "Ten", "Twenty"], right: 0, why: "Five new words, ten pages and a walk for twenty minutes." },
+    { q: "Which sentence should you remember?", o: ["Count the days.", "Make the days count."], right: 1, why: "Don’t count the days, make the days count." }
   ],
   beginner: [
     { q: "It is 9 in the morning. What do you say?", o: ["Good night", "Good morning", "Goodbye"], right: 1, why: "Good morning is for the start of the day. Good night is for bedtime." },

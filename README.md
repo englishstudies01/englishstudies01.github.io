@@ -14,6 +14,6 @@ A static website with no build step. Open `index.html`, or host the folder on an
 
 - `js/data.js`: videos, quiz questions, sentences and game words. Edit this file to add content.
 - `css/style.css`: the design. Brand colours are at the top.
-- `assets/`: videos, images and the Poppins font (SIL Open Font License)
+- `assets/`: videos, audio stories, images and the Poppins font (SIL Open Font License)
 
 To add a video, put `name.mp4` in `assets/video` and `poster-name.webp` in `assets/img`, then add a line in `js/data.js`.

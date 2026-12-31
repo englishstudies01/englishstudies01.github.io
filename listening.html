@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listening Practice | English Studies</title>
-<meta name="claude:search" content="Listening practice page. Visitors repeat sentences aloud, write down sentences they hear and get them corrected, and watch short videos filtered by type.">
-<meta name="description" content="Train your ear with short English videos, shadowing, and listen and write exercises.">
+<meta name="claude:search" content="Listening practice page. Visitors play six recorded audio stories and podcasts with hidden texts and questions, repeat sentences aloud, write down sentences they hear and get them corrected, and watch short videos filtered by type.">
+<meta name="description" content="Train your ear with audio stories, short English videos, shadowing, and listen and write exercises.">
 <meta property="og:title" content="Listening Practice | English Studies">
-<meta property="og:description" content="Train your ear with short English videos, shadowing, and listen and write exercises.">
+<meta property="og:description" content="Train your ear with audio stories, short English videos, shadowing, and listen and write exercises.">
 <meta property="og:image" content="https://englishstudies01.github.io/assets/img/share.jpg">
 <meta property="og:url" content="https://englishstudies01.github.io/listening.html">
 <meta property="og:type" content="website">
@@ -37,8 +37,147 @@
 
 <main id="main">
 <section class="page">
-  <div class="in"><h1>Train your ear</h1><p class="lead">Listen first without reading. Then repeat, write, and check.</p><nav class="jump" aria-label="On this page"><a href="#speak">Shadowing</a><a href="#dictation">Listen and write</a><a href="#videos">Videos and podcasts</a></nav></div>
-  <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#0c1836" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
+  <div class="in"><h1>Train your ear</h1><p class="lead">Listen first without reading. Then repeat, write, and check.</p><nav class="jump" aria-label="On this page"><a href="#audio">Audio stories</a><a href="#speak">Shadowing</a><a href="#dictation">Listen and write</a><a href="#videos">Videos and podcasts</a></nav></div>
+  <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#c7061c" d="M0 34C260-6 480 4 720 34s460 40 720-6V88H0z"/><path fill="#f2f5fc" d="M0 54C260 14 480 24 720 54s460 40 720-6v48H0z"/></svg>
+</section>
+<section class="band alt" id="audio">
+  <div class="in">
+    <h2>Audio stories</h2>
+    <p class="sub">Listen once with the text closed. Answer the questions. Then open the text and listen again.</p>
+    <ul class="tracks">
+      <li class="track" id="audio-routine" data-secs="47">
+        <span class="lv">Easy</span>
+        <h3>My Daily Routine</h3>
+        <p class="soft">Adam talks about a normal day, from seven in the morning to bedtime.</p>
+        <audio src="assets/audio/routine.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play My Daily Routine"></button>
+          <div class="seek"><input type="range" min="0" max="47" value="0" step="1" aria-label="Position in My Daily Routine"><span class="clock">0:00 / 0:47</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="a_routine"></div></details>
+        <details><summary>Show the text</summary><p>Hello everyone, and welcome to English Studies! I’m Adam. Today, I’m talking about my daily routine.</p>
+        <p>I usually wake up at seven o’clock. But I don’t get up right away. I check my phone first!</p>
+        <p>Then I wash my face, brush my teeth and get dressed. After that, I have breakfast. I love bread with olive oil and a glass of mint tea.</p>
+        <p>I leave home at eight and take the bus to school.</p>
+        <p>In the afternoon, I have lunch with my family, then I do my homework. Sometimes I play football with my friends.</p>
+        <p>In the evening, I help my mom, watch a series and read a little.</p>
+        <p>I go to bed around eleven. Well… I try to!</p>
+        <p>Now it’s your turn. Tell me about your daily routine in the comments. Thanks for listening. See you next time!</p></details>
+      </li>
+      <li class="track" id="audio-offline" data-secs="67">
+        <span class="lv">Easy</span>
+        <h3>One Day Without the Internet</h3>
+        <p class="soft">What happens at the bank, at the airport and at home?</p>
+        <audio src="assets/audio/offline.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play One Day Without the Internet"></button>
+          <div class="seek"><input type="range" min="0" max="67" value="0" step="1" aria-label="Position in One Day Without the Internet"><span class="clock">0:00 / 1:07</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="a_offline"></div></details>
+        <details><summary>Show the text</summary><p>What if the internet stopped for one day?</p>
+        <p>It is seven in the morning. You wake up. No messages. No videos. No games online. The morning is very quiet.</p>
+        <p>At nine, you go to the bank. Many cards do not work. Everyone needs cash!</p>
+        <p>At eleven, at the airport, many flights are late or cancelled.</p>
+        <p>At two, at work, there are no emails and no video calls. Work is very slow!</p>
+        <p>But at seven in the evening, something nice happens. People talk more. Families eat together. Children play outside.</p>
+        <p>Did you know? More than six billion people use the internet. And in October 2021, Facebook, Instagram and WhatsApp stopped for about six hours!</p>
+        <p>Let’s learn three new words. Offline: not connected to the internet. Cancelled: it will not happen. Cash: paper money and coins.</p>
+        <p>Could you live one day offline? Write A or B in the comments, and follow English Studies!</p></details>
+      </li>
+      <li class="track" id="audio-suitcase" data-secs="97">
+        <span class="lv">A2</span>
+        <h3>The Wrong Suitcase</h3>
+        <p class="soft">A story with three voices: the storyteller, Adam and Emma.</p>
+        <audio src="assets/audio/suitcase.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play The Wrong Suitcase"></button>
+          <div class="seek"><input type="range" min="0" max="97" value="0" step="1" aria-label="Position in The Wrong Suitcase"><span class="clock">0:00 / 1:37</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="suitcase"></div></details>
+        <details><summary>Show the text</summary><p>Hello and welcome to English Studies! Today’s story is about a man, a trip and a big mistake. Listen and enjoy!</p>
+        <p>Adam arrived in London on a cold Monday evening. He was tired, but very happy. It was his first trip to England. He took his black suitcase and went to his hotel by bus.</p>
+        <p>In his room, Adam opened the suitcase. There were only children’s books and a small teddy bear!</p>
+        <p><b>Adam:</b> Oh no! This isn’t my suitcase!</p>
+        <p>Adam found a card with a name and a phone number.</p>
+        <p><b>Adam:</b> Hello, is that Emma Brown? I think I have your suitcase.</p>
+        <p><b>Emma:</b> Really? Thank you! I have a black suitcase too, but it is full of men’s shirts!</p>
+        <p>They met the next morning in a small café.</p>
+        <p><b>Emma:</b> I’m a teacher. The books are for my students, and the teddy bear is for my daughter. You saved my week! Can I buy you breakfast?</p>
+        <p><b>Adam:</b> Yes, please! I’m very hungry.</p>
+        <p>They ate, talked and laughed for two hours. Then Emma showed Adam the city.</p>
+        <p><b>Adam:</b> London is beautiful!</p>
+        <p>Before he went home, Adam bought a bright yellow suitcase.</p>
+        <p><b>Adam:</b> Now I will never make the same mistake. But it was the best mistake of my life!</p>
+        <p>What about you? Did you ever take the wrong bag? Tell us in the comments. See you next time!</p></details>
+      </li>
+      <li class="track" id="audio-speak" data-secs="59">
+        <span class="lv">Medium</span>
+        <h3>You Understand, but You Can’t Speak</h3>
+        <p class="soft">Three simple tips to start speaking.</p>
+        <audio src="assets/audio/speak.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play You Understand, but You Can’t Speak"></button>
+          <div class="seek"><input type="range" min="0" max="59" value="0" step="1" aria-label="Position in You Understand, but You Can’t Speak"><span class="clock">0:00 / 0:59</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="a_speak"></div></details>
+        <details><summary>Show the text</summary><p>Do you understand English, but can’t speak it?</p>
+        <p>Hello everyone, welcome to English Studies! I’m Adam.</p>
+        <p>Do you understand English videos, but when someone asks you a question, your mind goes blank? You’re not alone.</p>
+        <p>Why does this happen? Because listening and speaking are different skills. You practise listening every day, but how often do you actually speak?</p>
+        <p>Here are three simple tips.</p>
+        <p>First, speak to yourself. Describe what you’re doing: “I’m making tea. I’m looking for my keys.”</p>
+        <p>Second, copy what you hear. Listen to a short sentence, pause, and repeat it. Try to sound like the speaker.</p>
+        <p>Third, don’t wait to be perfect. Mistakes are part of learning. Simple English is still English!</p>
+        <p>Your challenge today: record yourself talking about your day for one minute. Do it again tomorrow, and notice what gets easier.</p>
+        <p>Do you understand more than you can say? Tell us in the comments. See you next time!</p></details>
+      </li>
+      <li class="track" id="audio-afraid" data-secs="100">
+        <span class="lv">Medium</span>
+        <h3>Stop Being Afraid of Mistakes</h3>
+        <p class="soft">A podcast for anyone who stays silent in class.</p>
+        <audio src="assets/audio/afraid.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play Stop Being Afraid of Mistakes"></button>
+          <div class="seek"><input type="range" min="0" max="100" value="0" step="1" aria-label="Position in Stop Being Afraid of Mistakes"><span class="clock">0:00 / 1:40</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="a_afraid"></div></details>
+        <details><summary>Show the text</summary><p>Hello, everyone. Welcome back to English Studies Podcast. I hope you are doing well today. Our topic is: stop being afraid of making mistakes.</p>
+        <p>Let me ask you a question. Do you stay silent because you are afraid to say something wrong? Do you know the answer, but you don’t raise your hand? Do you want to speak English, but you worry that people will laugh? If your answer is yes, this episode is for you.</p>
+        <p>Listen carefully. Mistakes are not your enemy. Mistakes are your teachers. Think about a baby learning to walk. The baby falls again and again. But the baby doesn’t say, “Walking is not for me.” The baby gets up and tries one more time. That is how we learn.</p>
+        <p>When you make a mistake in English, it means you are trying. It means you are practicing. It means you are moving forward. A person who never makes mistakes is often a person who never tries anything new.</p>
+        <p>So what can you do? First, speak every day, even for five minutes. Second, when you make a mistake, write it down. Third, learn the correct form and use it in a new sentence. And finally, be kind to yourself. Don’t say, “I am so bad at English.” Say, “I am still learning.”</p>
+        <p>Don’t wait until your English is perfect to speak. Speak, and your English will get better.</p>
+        <p>Remember this important sentence: A mistake is not the end. It is a step.</p>
+        <p>Thank you for listening to English Studies Podcast. Keep learning, keep growing, and never give up. See you in the next episode. Goodbye.</p></details>
+      </li>
+      <li class="track" id="audio-time" data-secs="121">
+        <span class="lv">Medium</span>
+        <h3>Don’t Lose Time</h3>
+        <p class="soft">A podcast about small steps and starting today.</p>
+        <audio src="assets/audio/time.mp3" preload="none" controls></audio>
+        <div class="deck" hidden>
+          <button class="play" aria-label="Play Don’t Lose Time"></button>
+          <div class="seek"><input type="range" min="0" max="121" value="0" step="1" aria-label="Position in Don’t Lose Time"><span class="clock">0:00 / 2:01</span></div>
+          <div class="minis"><button class="mini" data-back>Back 10 seconds</button><button class="mini" data-slow aria-pressed="false">Slow speed</button></div>
+        </div>
+        <details><summary>Answer the questions</summary><div data-quiz="a_time"></div></details>
+        <details><summary>Show the text</summary><p>Hello, everyone. Welcome back to English Studies Podcast. I hope you are doing well today. Today, I want to talk about something very important. Our topic is: do not lose time.</p>
+        <p>Let me ask you a question. How do you spend your time every day? Do you spend hours watching videos on your phone? Do you spend too much time on social media? Do you always say, “I will do it tomorrow”? If your answer is yes, this message is for you.</p>
+        <p>Listen carefully. Time is one of the most valuable things in life. When you lose money, you can make more money. When you lose a game, you can play again. But when you lose time, you can never get it back.</p>
+        <p>Yesterday is gone, and tomorrow is not here yet. You only have today. So stop waiting for the perfect moment. Do you want to learn English? Start today. Do you want to read more books? Start today. Do you want to become a better person? Start today.</p>
+        <p>You don’t need to change your life in one day. Just make small changes every day. Learn five new words. Read ten pages of a book. Walk for twenty minutes. Spend less time on your phone. And remember, small steps can make a big difference.</p>
+        <p>Don’t compare yourself with other people. Everyone has their own journey. Focus on your goals, believe in yourself, and keep moving forward.</p>
+        <p>My friend, your time is precious. Don’t waste it on things that don’t help you grow. Work hard today, and your future will thank you tomorrow.</p>
+        <p>Remember this important sentence: Don’t count the days, make the days count.</p>
+        <p>Thank you for listening to English Studies Podcast. Keep learning, keep growing, and never give up. See you in the next episode. Goodbye. And remember, do not lose time.</p></details>
+      </li>
+    </ul>
+  </div>
 </section>
 <section class="band speak" id="speak">
   <div class="in">
