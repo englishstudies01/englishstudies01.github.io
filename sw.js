@@ -1,5 +1,5 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
-const CACHE = "english-studies-5";
+const CACHE = "english-studies-6";
 const FILES = [
   "./",
   "about.html",
@@ -8,6 +8,7 @@ const FILES = [
   "games.html",
   "grammar.html",
   "index.html",
+  "level.html",
   "listening.html",
   "privacy.html",
   "reading.html",
