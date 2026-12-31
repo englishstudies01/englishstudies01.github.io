@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.englishstudies01.app",
+    "sha256_cert_fingerprints": ["82:28:0F:74:FA:4F:01:A2:F5:A0:2F:7B:0A:0C:65:DF:1B:73:B6:96:86:E4:FF:8C:B5:F7:5E:6F:50:7A:DD:CB"]
+  }
+}]

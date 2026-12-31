@@ -8,9 +8,10 @@ if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
 android {
     namespace "io.github.englishstudies01.app"
     compileSdk 36
+    buildToolsVersion "36.0.0"
     defaultConfig {
         applicationId "io.github.englishstudies01.app"
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode 1
         versionName "1.0"
@@ -30,4 +31,4 @@ android {
     }
 }
 
-dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.6.2" }
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0" }
