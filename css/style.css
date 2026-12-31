@@ -298,6 +298,9 @@ input{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 14px;
 .piece:hover:not(:disabled){background:var(--yellow)}.piece:disabled{color:var(--navy);cursor:default}
 .dark{background:var(--navy);color:#fff}
 .dark .win .slot,.dark .game.win .slot{border-color:#6edc8c}.dark .lose .slot,.dark .game.lose .slot{border-color:#ff8d98}
+.town{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.town img{display:block;width:100%;height:auto;border-radius:18px}
+@media(max-width:800px){.town{grid-template-columns:minmax(0,1fr)}}
+
 /* Bubbles after a right answer: each one rises, then bursts into drops */
 .bubbles{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none}
 .bubbles i{position:absolute;width:1em;height:1em;margin:-.5em;animation:rise 1.5s ease-out both}

@@ -12,6 +12,7 @@ A static website with no build step. Open `index.html`, or host the folder on an
 | `reading.html` | Reading |
 | `listening.html` | Listening Practice |
 | `games.html` | Games |
+| `city.html` | English Studies City, the 3D game. Places and puzzles are in `js/city-data.js` |
 | `about.html`, `contact.html`, `privacy.html` | About, Contact, Privacy Policy (linked in the footer) |
 
 - `js/data.js`: videos, quiz questions, sentences and game words. Edit this file to add content.
