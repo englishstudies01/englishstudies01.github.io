@@ -3,6 +3,7 @@
 /* New video: put clip.mp4 in assets/video and poster-clip.webp in assets/img,
    then copy a line below. type is one of: Stories, Podcast, Speaking, Quiz */
 const VIDEOS = [
+  { id: "fast",     type: "Speaking", title: "Speak fast and clear",          time: "1:40", text: "Read the words out loud as they move up the screen." },
   { id: "suitcase", type: "Stories",  title: "The Wrong Suitcase",            time: "1:37", text: "Adam opens his suitcase in London, and it isn’t his. Level A2." },
   { id: "afraid",   type: "Podcast",  title: "Stop being afraid of mistakes", time: "1:39", text: "Why mistakes mean you are practising." },
   { id: "shadow",   type: "Speaking", title: "Shadowing practice",            time: "1:43", text: "Listen, then repeat eight useful sentences." },
