@@ -307,6 +307,20 @@
     draw();
   }
 
+  /* ---------- Games: clapping and popping bubbles after a right answer ---------- */
+  const clap = $(".game") && new Audio("assets/audio/clap.mp3");
+  const cheer = () => {
+    clap.currentTime = 0;
+    clap.play().catch(() => {}); /* no sound without internet */
+    $(".bubbles")?.remove();
+    const box = document.createElement("div"), some = (a, b) => a + Math.random() * (b - a);
+    box.className = "bubbles"; box.setAttribute("aria-hidden", "true");
+    box.innerHTML = Array.from({ length: 24 }, (_, n) =>
+      `<i style="left:${(n * 7 % 24 + some(.1, .9)) / 24 * 100}%;top:${some(12, 78)}%;font-size:${some(30, 74)}px;animation-delay:${some(0, 1.1)}s;color:${["#c7061c", "#ffc83b", "#2f6fe0", "#19a65a"][n % 4]}"></i>`).join("");
+    document.body.append(box);
+    setTimeout(() => box.remove(), 2800);
+  };
+
   /* ---------- Game: match the pairs ---------- */
   const pairs = $("#pairs");
   if (pairs) {
@@ -334,6 +348,7 @@
       if (x.dataset.w === y.dataset.w) {
         x.classList.add("done"); y.classList.add("done"); left--;
         if (canSpeak) say(x.dataset.w, .85);
+        if (!left) cheer();
         info.textContent = left ? `Yes, “${x.dataset.w}”! ${left} to find.` : `Well done! You found all the pairs in ${moves} moves.`;
       } else {
         wait = true; info.textContent = "Not a pair. Try again.";
@@ -356,7 +371,7 @@
       const ok = got === want;
       el.classList.add(ok ? "win" : "lose");
       info.textContent = ok ? "Correct!" : "Not yet. Tap a piece to send it back.";
-      if (ok) { for (const b of slot.children) b.disabled = true; if (canSpeak) say(want, .85); }
+      if (ok) { cheer(); for (const b of slot.children) b.disabled = true; if (canSpeak) say(want, .85); }
     };
     const show = () => {
       const parts = split(set[i]);
@@ -381,14 +396,6 @@
   order($("#builder"), BUILDER, x => x.split(" "), " ", () => "Make a correct sentence.");
 
   /* ---------- Level test ---------- */
-  const seen = v => { try { return v ? localStorage.setItem("level", v) : localStorage.getItem("level"); } catch { return "off"; } };
-  /* The welcome box opens once, on the first visit to the home page */
-  const welcome = $("#welcome");
-  if (welcome?.showModal && !seen() && !location.hash) {
-    welcome.addEventListener("close", () => seen("skip"));
-    welcome.addEventListener("click", e => { if (e.target === welcome || e.target.closest("button")) welcome.close(); else if (e.target.closest("a")) seen("skip"); });
-    welcome.showModal();
-  }
   const test = $("#test");
   if (test) {
     let at, n, right, set, log;
@@ -403,7 +410,6 @@
     const start = focus => { at = 0; log = []; level(); ask(focus); };
     const finish = () => {
       const l = LEVELS[at], bad = log.filter(x => x[1] !== x[0][1]);
-      seen(l.id);
       test.innerHTML = `<p class="count">Your level is about</p><p class="ask got" tabindex="-1"><b>${l.id}</b> ${l.name}</p><p>${l.text}</p>
         <ol class="steps" aria-label="All levels">${LEVELS.map(x => `<li${x === l ? ' class="on" aria-current="true"' : ""}>${x.id}</li>`).join("")}</ol>
         <div class="go">${l.go.map(([h, t], i) => `<a class="btn${i ? " line" : ""}" href="${h}">${t}</a>`).join("")}</div>
