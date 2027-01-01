@@ -1,5 +1,5 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
-const CACHE = "english-studies-6";
+const CACHE = "english-studies-7";
 const FILES = [
   "./",
   "about.html",
@@ -32,6 +32,7 @@ const FILES = [
   "assets/img/mascot-think.png",
   "assets/img/poster-afraid.webp",
   "assets/img/poster-agree.webp",
+  "assets/img/poster-fast.webp",
   "assets/img/poster-mistake.webp",
   "assets/img/poster-offline.webp",
   "assets/img/poster-shadow.webp",
