@@ -1,6 +1,6 @@
 /* Keeps the pages available offline. Online visitors always get the newest version. */
 /* After a change to css or js, raise this number and the ?v= number in the pages. */
-const CACHE = "english-studies-11";
+const CACHE = "english-studies-12";
 const FILES = [
   "./",
   "about.html",
@@ -34,6 +34,7 @@ const FILES = [
   "assets/img/mascot-think.png",
   "assets/img/poster-afraid.webp",
   "assets/img/poster-agree.webp",
+  "assets/img/poster-evening.webp",
   "assets/img/poster-fast.webp",
   "assets/img/poster-mistake.webp",
   "assets/img/poster-offline.webp",
